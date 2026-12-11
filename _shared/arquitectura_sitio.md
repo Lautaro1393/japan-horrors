@@ -42,7 +42,7 @@ _shared/                 criterios y diseño
 ## Comportamiento
 
 - **Fallback de idioma:** si un artículo no está traducido al idioma activo, se muestra la versión `es` con un aviso superior, `lang="es"` en el contenido, canonical propio y `robots: noindex, follow`. El `hreflang` solo declara los idiomas con contenido revisado.
-- **Compuerta de publicación:** producción solo lee artículos `publicado`; preview y desarrollo leen también `revisado` y `traducido`. Los previews de Vercel se marcan `noindex`.
+- **Compuerta de publicación:** producción solo lee artículos `publicado`; preview y desarrollo leen también `revisado` y `traducido`. Los previews de Vercel están protegidos y se marcan `noindex`; producción es pública.
 - **Biblioteca:** buscador y filtro por tema y por tipo de fuente (`archivo-digital`, `articulo-academico`, `guia-bibliotecaria`), alimentado en build desde las fichas de `01_fuentes/`.
 - **SEO:** `generateMetadata` por artículo, canonical, `hreflang`, `sitemap.xml`, `robots.txt` y JSON-LD (`Article`, `BreadcrumbList`, `WebSite`).
 - **Estado de traducción:** badge visible en el índice y en el artículo, desde `translationStatus`.

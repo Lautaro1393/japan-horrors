@@ -24,8 +24,10 @@ Para producción, definí `NEXT_PUBLIC_SITE_URL` (canonical, hreflang, sitemap y
 
 Vercel, raíz del repo, framework Next.js, build `npm run build`.
 
-- `main` = producción: publica solo artículos con `status: publicado`.
-- Ramas y pull requests = previews: incluyen `revisado` y `traducido`, y responden `noindex, nofollow`.
+Producción pública: https://japan-horrors.vercel.app
+
+- `main` = producción pública: publica solo artículos con `status: publicado`.
+- Ramas y pull requests = previews protegidos: incluyen `revisado` y `traducido`, responden `noindex, nofollow` y piden Vercel Authentication.
 - `NEXT_PUBLIC_SITE_URL` es necesario para dominio propio; el dominio `*.vercel.app` se resuelve con `VERCEL_PROJECT_PRODUCTION_URL`.
 - `.vercelignore` excluye `_archive/`, `_tools/`, `.agents/`, `skills-lock.json` y la imagen de referencia.
 

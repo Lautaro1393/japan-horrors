@@ -28,5 +28,5 @@ check: "pass"
 Publicado. Revisión humana aprobada el 2026-12-11; traducciones y permisos de imagen pendientes.
 
 ## Publicación
-- `npm run dev` y los previews de Vercel muestran `revisado`.
-- Producción solo muestra `publicado`.
+- `npm run dev` y los previews de Vercel muestran `revisado`; los previews están protegidos.
+- Producción pública solo muestra `publicado`.
