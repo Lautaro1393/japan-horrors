@@ -40,13 +40,13 @@ export function InkDivider({
         </defs>
         <path
           className="ink-divider__wash"
-          d="M0,45 Q360,25 720,48 T1440,35 L1440,90 L0,90 Z"
+          d="M0,45 Q360,25 720,48 T1440,35 L1440,140 L0,140 Z"
           opacity="0.35"
           filter={`url(#${filterId})`}
         />
         <path
           className="ink-divider__ink"
-          d="M0,55 Q400,35 800,58 T1440,45 L1440,90 L0,90 Z"
+          d="M0,55 Q400,35 800,58 T1440,45 L1440,140 L0,140 Z"
           filter={`url(#${filterId})`}
         />
       </svg>
