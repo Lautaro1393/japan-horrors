@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArticleCard } from "@/components/article/ArticleCard";
+import { EditorialBadge } from "@/components/ui/EditorialBadge";
 import { categories } from "@/lib/categories";
 import {
   getArticles,
@@ -73,11 +74,10 @@ export default async function HomePage({
       />
       <section className="home-hero">
         <div className="wrap">
-          <div className="kicker">
-            <span className="line" />
-            Proyecto independiente de memoria pública
-            <span className="stamp">5 idiomas</span>
-          </div>
+          <EditorialBadge
+            label="Proyecto independiente de memoria pública"
+            stampText="1895–1945"
+          />
           <h1
             className="home-title"
             lang={lang !== "es" ? lang : undefined}

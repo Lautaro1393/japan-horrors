@@ -115,3 +115,13 @@ Las animaciones se sienten como tinta asentándose en el papel: rápidas al inic
 - **Aparición de textos y citas:** `fade-up` sutil (`translateY(12px)` a `0`, `600ms`) por scroll (`IntersectionObserver` o `framer-motion`).
 - **Selector de idioma:** el idioma activo lleva un subrayado tipo pincelada (`h-[2px]` en `#1A1918`, extremos irregulares) que se desliza al cambiar de lengua.
 - **Sellos hanko:** al entrar en pantalla, `scale(1.08)` a `scale(1)` y opacidad `0` a `0.9` en `400ms`, como un estampado.
+
+## 7. Capa táctil implementada
+
+- **Textura:** `body::before` con `feTurbulence`, `opacity: 0.04`, `z-index: 9999`, `pointer-events: none`. Cubre header, contenido y footer.
+- **Botón primario:** `border-radius` de tinta, `hover` con `#2B2927` y `cubic-bezier(0.22, 1, 0.36, 1)`.
+- **Botón secundario:** marcas de corte en las cuatro esquinas.
+- **Sellos:** `.stamp` rectangular con borde lacre; `.hanko` cuadrado para la marca. No hay una tercera variante.
+- **`EditorialBadge`:** `src/components/ui/EditorialBadge.tsx`; corchetes decorativos y sello. Home: `1895–1945`. Artículo y eje: período del eje.
+- **Subrayado de idioma:** `.langs a.on::after` con pincelada irregular.
+- **`InkDivider`:** `src/components/ui/InkDivider.tsx`; una instancia en el layout, `filterId` único, transición de papel a tinta sobre el footer.

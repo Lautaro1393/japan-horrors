@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArticleCard } from "@/components/article/ArticleCard";
 import { SourceCard } from "@/components/library/SourceCard";
+import { EditorialBadge } from "@/components/ui/EditorialBadge";
 import { categories, getCategory } from "@/lib/categories";
 import { getArticlesByCategory, getSourcesByCategory } from "@/lib/content";
 import { isLocale } from "@/lib/i18n";
@@ -62,13 +63,10 @@ export default async function CategoryPage({
           <span aria-hidden="true">/</span>
           {category.label}
         </nav>
-        <div className="kicker">
-          <span className="line" />
-          Eje temático
-          {category.period ? (
-            <span className="stamp">{category.period}</span>
-          ) : null}
-        </div>
+        <EditorialBadge
+          label="Eje temático"
+          stampText={category.period}
+        />
         <h1>{category.label}</h1>
         <p className="deck">{category.intro}</p>
       </header>
