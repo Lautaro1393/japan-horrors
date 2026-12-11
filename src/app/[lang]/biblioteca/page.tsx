@@ -5,7 +5,10 @@ import { TranslationBanner } from "@/components/layout/TranslationBanner";
 import { SourceList } from "@/components/library/SourceList";
 import { getSources } from "@/lib/content";
 import { isLocale, type Locale } from "@/lib/i18n";
-import { getDictionary } from "@/lib/i18n-dictionary";
+import {
+  getDictionary,
+  hasLocalizedDictionary,
+} from "@/lib/i18n-dictionary";
 import { socialImage } from "@/lib/site";
 
 export async function generateMetadata({
@@ -18,11 +21,14 @@ export async function generateMetadata({
 
   const robots =
     lang !== "es" ? { index: false, follow: true } : undefined;
-  const description =
-    "Fuentes verificadas del proyecto: archivos digitales, artículos académicos y guías bibliotecarias, con autor, fecha y derechos.";
+  const dict = getDictionary(lang);
+  const description = dict.library.deck.replace(
+    "{count}",
+    String(getSources().length),
+  );
 
   return {
-    title: "Biblioteca",
+    title: dict.library.title,
     description,
     ...(robots ? { robots } : {}),
     alternates: {
@@ -34,7 +40,7 @@ export async function generateMetadata({
     },
     openGraph: {
       type: "website",
-      title: "Biblioteca",
+      title: dict.library.title,
       description,
       url: `/${lang}/biblioteca`,
       locale: lang,
@@ -42,7 +48,7 @@ export async function generateMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title: "Biblioteca",
+      title: dict.library.title,
       description,
       images: [socialImage.url],
     },
@@ -62,35 +68,41 @@ export default async function LibraryPage({
 
   return (
     <>
-      <TranslationBanner lang={lang as Locale} href="/es/biblioteca" />
+      {hasLocalizedDictionary(lang) ? null : (
+        <TranslationBanner lang={lang as Locale} href="/es/biblioteca" />
+      )}
       <header className="wrap page-head">
-        <nav className="breadcrumb" aria-label="Ruta de navegación">
-          <Link href={`/${lang}`}>Inicio</Link>
+        <nav
+          className="breadcrumb"
+          aria-label={dict.article.breadcrumbAria}
+        >
+          <Link href={`/${lang}`}>{dict.category.home}</Link>
           <span aria-hidden="true">/</span>
-          Biblioteca
+          {dict.library.kicker}
         </nav>
         <div className="kicker">
           <span className="line" />
-          Biblioteca
+          {dict.library.kicker}
         </div>
-        <h1>Fuentes y bibliografía</h1>
+        <h1>{dict.library.title}</h1>
         <p className="deck">
-          {sources.length} fuentes iniciales verificadas: archivos digitales,
-          artículos académicos y guías bibliotecarias. Cada ficha declara autor,
-          fecha, archivo y derechos de reproducción.
+          {dict.library.deck.replace("{count}", String(sources.length))}
         </p>
+        {dict.library.sourceLanguageNote ? (
+          <p className="note">{dict.library.sourceLanguageNote}</p>
+        ) : null}
       </header>
 
       <section className="wrap page-section">
-        <h2 className="visually-hidden">Fuentes verificadas</h2>
-        <SourceList sources={sources} dict={dict} />
+        <h2 className="visually-hidden">{dict.library.verifiedSources}</h2>
+        <SourceList sources={sources} dict={dict} lang={lang} />
       </section>
 
       <section className="wrap page-section">
         <p className="note">
-          Las referencias se enlazan; no se redistribuyen documentos ni imágenes
-          protegidas. La política completa está en la{" "}
-          <Link href={`/${lang}/metodologia`}>metodología editorial</Link>.
+          {dict.library.noteBefore}
+          <Link href={`/${lang}/metodologia`}>{dict.library.noteLink}</Link>
+          {dict.library.noteAfter}
         </p>
       </section>
     </>

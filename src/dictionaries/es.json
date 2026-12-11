@@ -2,16 +2,25 @@
   "nav": {
     "home": "Inicio",
     "axes": "Ejes",
-    "library": "Biblioteca"
+    "library": "Biblioteca",
+    "sections": "Secciones",
+    "languages": "Idiomas"
   },
+  "brand": "Memorial documental",
   "common": {
+    "metaDescription": "Proyecto independiente de investigación histórica, documentación y memoria pública. Un archivo abierto en cinco idiomas.",
+    "skipToContent": "Saltar al contenido",
     "translationBanner": "Traducción en proceso · Esta página se muestra en español.",
+    "viewInSpanish": "Ver en español",
     "inPreparation": "En preparación",
     "readDossier": "Leer el dossier",
     "exploreAxes": "Explorar los ejes",
     "sources": "fuentes",
+    "source": "fuente",
     "articles": "artículos",
+    "article": "artículo",
     "verified": "Verificada",
+    "toVerify": "Por verificar",
     "restricted": "Derechos restringidos",
     "reviewed": "Revisado",
     "language": "Idioma",
@@ -21,6 +30,7 @@
     "status": "Estado",
     "citation": "Cómo citar",
     "visualDocuments": "Documentos visuales",
+    "visualDocument": "Documento visual",
     "imageNotReproduced": "Imagen no reproducida",
     "viewAtYale": "Ver en Yale",
     "readingTime": "min de lectura",
@@ -29,6 +39,99 @@
     "manifiesto": "Manifiesto",
     "browseLibrary": "Consultar la biblioteca",
     "featured": "Dossier destacado",
-    "axis": "Eje"
+    "inSpanish": "En español",
+    "axis": "Eje",
+    "openSource": "Abrir fuente",
+    "author": "Autor",
+    "date": "Fecha",
+    "archive": "Archivo",
+    "reference": "Signatura",
+    "rights": "Derechos"
+  },
+  "home": {
+    "badge": "Proyecto independiente de memoria pública",
+    "deck": "Un archivo abierto en cinco idiomas dedicado a investigar, reunir documentos y difundir testimonios históricos.",
+    "axesKicker": "Ejes de trabajo",
+    "axesTitle": "Los siete ejes",
+    "axesDescription": "Siete puertas de entrada al archivo. Cada eje reúne artículos, fuentes y documentación verificable.",
+    "manifestoNote": "",
+    "libraryKicker": "Biblioteca",
+    "libraryTitle": "{count} fuentes verificadas",
+    "libraryDescription": "Archivos digitales, artículos académicos y guías bibliotecarias, con autor, fecha, derechos y enlace de origen."
+  },
+  "category": {
+    "home": "Inicio",
+    "kicker": "Eje temático",
+    "articles": "Artículos",
+    "sources": "Fuentes del eje",
+    "verifiedSuffix": "verificadas",
+    "emptyArticles": "Todavía no hay artículos publicados en este eje. Estamos reuniendo fuentes y documentación para el próximo dossier.",
+    "emptyAxisStart": "Este eje está en preparación. Mientras tanto, podés consultar la ",
+    "emptyAxisLink": "biblioteca de fuentes",
+    "emptyAxisMiddle": " y la ",
+    "emptyAxisLink2": "metodología editorial",
+    "emptyAxisEnd": "."
+  },
+  "article": {
+    "breadcrumbAria": "Ruta de navegación",
+    "home": "Inicio",
+    "dossier": "Dossier",
+    "kicker": "Dossier documental",
+    "tocAria": "Índice del artículo",
+    "inThisDossier": "En este dossier",
+    "primarySources": "Fuentes primarias",
+    "railAria": "Ficha del artículo",
+    "card": "Ficha",
+    "sources": "Fuentes",
+    "restrictedNote": "Derechos restringidos: solo enlace. Las imágenes no se reproducen en este repositorio.",
+    "citationOpen": "«",
+    "citationClose": "»",
+    "viewInArchive": "Ver en el archivo",
+    "revealImage": "Mostrar documento visual",
+    "footnoteLabel": "Notas al pie",
+    "backToText": "Volver al texto"
+  },
+  "library": {
+    "kicker": "Biblioteca",
+    "title": "Fuentes y bibliografía",
+    "deck": "{count} fuentes iniciales verificadas: archivos digitales, artículos académicos y guías bibliotecarias. Cada ficha declara autor, fecha, archivo y derechos de reproducción.",
+    "verifiedSources": "Fuentes verificadas",
+    "topic": "Tema",
+    "type": "Tipo",
+    "all": "Todos",
+    "countOf": "de",
+    "empty": "No hay fuentes con esos filtros.",
+    "noteBefore": "Las referencias se enlazan; no se redistribuyen documentos ni imágenes protegidas. La política completa está en la ",
+    "noteLink": "metodología editorial",
+    "noteAfter": ".",
+    "sourceLanguageNote": ""
+  },
+  "methodology": {
+    "kicker": "Metodología",
+    "title": "Metodología editorial",
+    "deck": "Cómo se seleccionan, verifican y citan las fuentes; qué se publica y qué no; cómo se tratan los derechos y la memoria de las víctimas.",
+    "verifiedSources": "Fuentes verificadas",
+    "articlesChecked": "Artículos con check",
+    "reviewedLanguage": "Idioma revisado",
+    "contentNote": ""
+  },
+  "footer": {
+    "description": "Proyecto independiente de investigación histórica y memoria pública.",
+    "languages": "Publicación en español, inglés, chino, coreano y japonés.",
+    "library": "Biblioteca",
+    "methodology": "Metodología"
+  },
+  "sensitive": {
+    "label": "Contenido sensible",
+    "body": "Este documento contiene descripciones históricas de violencia de guerra y crímenes contra la humanidad. Se presenta con fines de investigación y memoria pública."
+  },
+  "editorialNote": {
+    "label": "Nota editorial"
+  },
+  "notFound": {
+    "title": "Página no encontrada",
+    "body": "La ruta que buscás no existe o todavía no está publicada. Podés volver al inicio o consultar la biblioteca.",
+    "home": "Volver al inicio",
+    "library": "Consultar la biblioteca"
   }
 }

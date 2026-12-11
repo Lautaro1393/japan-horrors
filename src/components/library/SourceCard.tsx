@@ -1,52 +1,55 @@
 import { getCategory } from "@/lib/categories";
 import type { Source } from "@/lib/content";
+import type { Locale } from "@/lib/i18n";
 import type { Dictionary } from "@/lib/i18n-dictionary";
-import { RIGHTS_LABELS, SOURCE_TYPES } from "@/lib/labels";
+import { getRightsLabel, getSourceTypeLabel } from "@/lib/labels";
 
 export function SourceCard({
   source,
   dict,
+  lang,
 }: {
   source: Source;
   dict: Dictionary;
+  lang: Locale;
 }) {
-  const category = getCategory(source.tema);
+  const category = getCategory(source.tema, lang);
 
   return (
     <article className="bib-card">
       <div className="bib-card__top">
         <span>{category?.label ?? source.tema}</span>
-        <span>{SOURCE_TYPES[source.tipo] ?? source.tipo}</span>
+        <span>{getSourceTypeLabel(source.tipo, lang)}</span>
       </div>
       <h3>{source.title}</h3>
-      <p>{source.description}</p>
+      <p lang="es">{source.description}</p>
       <dl className="bib-card__meta">
         {source.autor ? (
           <>
-            <dt>Autor</dt>
+            <dt>{dict.common.author}</dt>
             <dd>{source.autor}</dd>
           </>
         ) : null}
         {source.fecha ? (
           <>
-            <dt>Fecha</dt>
+            <dt>{dict.common.date}</dt>
             <dd>{source.fecha}</dd>
           </>
         ) : null}
         {source.archivo ? (
           <>
-            <dt>Archivo</dt>
+            <dt>{dict.common.archive}</dt>
             <dd>{source.archivo}</dd>
           </>
         ) : null}
         {source.signatura ? (
           <>
-            <dt>Signatura</dt>
+            <dt>{dict.common.reference}</dt>
             <dd>{source.signatura}</dd>
           </>
         ) : null}
-        <dt>Derechos</dt>
-        <dd>{RIGHTS_LABELS[source.derechos] ?? source.derechos}</dd>
+        <dt>{dict.common.rights}</dt>
+        <dd>{getRightsLabel(source.derechos, lang)}</dd>
       </dl>
       <div className="bib-card__foot">
         <span
@@ -56,10 +59,10 @@ export function SourceCard({
         >
           {source.status === "verificada"
             ? dict.common.verified
-            : "Por verificar"}
+            : dict.common.toVerify}
         </span>
         <a href={source.url} target="_blank" rel="noopener noreferrer">
-          Abrir fuente ↗
+          {dict.common.openSource} ↗
         </a>
       </div>
     </article>

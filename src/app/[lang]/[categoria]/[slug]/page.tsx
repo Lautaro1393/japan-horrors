@@ -12,18 +12,14 @@ import {
   getImagesForArticle,
 } from "@/lib/content";
 import { isLocale, localeNames } from "@/lib/i18n";
-import { getDictionary } from "@/lib/i18n-dictionary";
-import { TRANSLATION_STATUS_LABELS } from "@/lib/labels";
+import { getDictionary, uiLocale } from "@/lib/i18n-dictionary";
+import {
+  getRecordStatusLabel,
+  getTranslationStatusLabel,
+} from "@/lib/labels";
 import { renderMdx } from "@/lib/mdx";
 import { getProject } from "@/lib/project";
 import { absoluteUrl, siteUrl, socialImage } from "@/lib/site";
-
-const STATUS_LABELS: Record<string, string> = {
-  borrador: "Borrador",
-  revisado: "Revisado",
-  traducido: "Traducido",
-  publicado: "Publicado",
-};
 
 export const dynamicParams = false;
 
@@ -96,16 +92,17 @@ export default async function ArticlePage({
   if (!view) notFound();
 
   const { article, version, isFallback } = view;
-  const category = getCategory(article.category);
+  const category = getCategory(article.category, lang);
   if (!category) notFound();
 
   const dict = getDictionary(lang);
   const project = getProject();
   const images = getImagesForArticle(article.slug);
-  const content = await renderMdx(version.body);
-  const status =
-    TRANSLATION_STATUS_LABELS[version.frontmatter.translationStatus] ??
-    version.frontmatter.translationStatus;
+  const content = await renderMdx(version.body, version.lang);
+  const status = getTranslationStatusLabel(
+    version.frontmatter.translationStatus,
+    uiLocale(lang),
+  );
   const translations =
     article.availableLocales.length > 1
       ? article.availableLocales.map((locale) => localeNames[locale]).join(", ")
@@ -125,12 +122,12 @@ export default async function ArticlePage({
         mainEntityOfPage: absoluteUrl(canonicalPath),
         author: {
           "@type": "Organization",
-          name: project.titles.es,
+          name: project.titles[version.lang],
           url: siteUrl,
         },
         publisher: {
           "@type": "Organization",
-          name: project.titles.es,
+          name: project.titles[version.lang],
           url: siteUrl,
         },
         citation: version.frontmatter.archivalSources.map(
@@ -143,7 +140,7 @@ export default async function ArticlePage({
           {
             "@type": "ListItem",
             position: 1,
-            name: "Inicio",
+            name: dict.article.home,
             item: absoluteUrl(`/${lang}`),
           },
           {
@@ -155,7 +152,7 @@ export default async function ArticlePage({
           {
             "@type": "ListItem",
             position: 3,
-            name: "Dossier",
+            name: dict.article.dossier,
             item: absoluteUrl(canonicalPath),
           },
         ],
@@ -176,15 +173,18 @@ export default async function ArticlePage({
         />
       ) : null}
       <header className="wrap article-head">
-        <nav className="breadcrumb" aria-label="Ruta de navegación">
-          <Link href={`/${lang}`}>Inicio</Link>
+        <nav
+          className="breadcrumb"
+          aria-label={dict.article.breadcrumbAria}
+        >
+          <Link href={`/${lang}`}>{dict.article.home}</Link>
           <span aria-hidden="true">/</span>
           <Link href={`/${lang}/${category.slug}`}>{category.label}</Link>
           <span aria-hidden="true">/</span>
-          Dossier
+          {dict.article.dossier}
         </nav>
         <EditorialBadge
-          label="Dossier documental"
+          label={dict.article.kicker}
           stampText={category.period}
         />
         <h1>{version.frontmatter.title}</h1>
@@ -204,17 +204,22 @@ export default async function ArticlePage({
             {version.lang.toUpperCase()} · {status}
           </span>
           <span className="sep">·</span>
-          <span>{version.frontmatter.archivalSources.length} fuentes</span>
+          <span>
+            {version.frontmatter.archivalSources.length}{" "}
+            {dict.common.sources}
+          </span>
         </div>
-        {version.frontmatter.sensitiveContent ? <SensitiveBanner /> : null}
+        {version.frontmatter.sensitiveContent ? (
+          <SensitiveBanner dict={dict} />
+        ) : null}
       </header>
 
       <div className="wrap article-grid">
-        <aside className="toc" aria-label="Índice del artículo">
-          <div className="mono">En este dossier</div>
+        <aside className="toc" aria-label={dict.article.tocAria}>
+          <div className="mono">{dict.article.inThisDossier}</div>
           <TableOfContents headings={version.headings} />
           <div className="toc-sep" />
-          <div className="mono">Fuentes primarias</div>
+          <div className="mono">{dict.article.primarySources}</div>
           <ul className="source-list">
             {version.frontmatter.archivalSources.map((source) => (
               <li key={source.code}>
@@ -229,22 +234,22 @@ export default async function ArticlePage({
 
         <div className="prose">{content}</div>
 
-        <aside className="rail" aria-label="Ficha del artículo">
+        <aside className="rail" aria-label={dict.article.railAria}>
           <div className="rail-card">
-            <div className="rail-label">Ficha</div>
+            <div className="rail-label">{dict.article.card}</div>
             <dl>
               <dt>{dict.common.category}</dt>
               <dd>{category.label}</dd>
               <dt>{dict.common.status}</dt>
               <dd>
                 <span className="dot" />
-                {STATUS_LABELS[article.record.status] ?? article.record.status}
+                {getRecordStatusLabel(article.record.status, uiLocale(lang))}
               </dd>
               <dt>{dict.common.language}</dt>
               <dd>{localeNames[version.lang]}</dd>
               <dt>{dict.common.translations}</dt>
               <dd>{translations}</dd>
-              <dt>Fuentes</dt>
+              <dt>{dict.article.sources}</dt>
               <dd>{version.frontmatter.archivalSources.length}</dd>
             </dl>
           </div>
@@ -258,7 +263,7 @@ export default async function ArticlePage({
                     <span>
                       {image.sensible
                         ? `⊘ ${dict.common.imageNotReproduced}`
-                        : "Documento visual"}
+                        : dict.common.visualDocument}
                     </span>
                   </div>
                   <div className="doc-card__body">
@@ -274,17 +279,17 @@ export default async function ArticlePage({
                   </div>
                 </div>
               ))}
-              <p className="cite">
-                Derechos restringidos: solo enlace. Las imágenes no se
-                reproducen en este repositorio.
-              </p>
+              <p className="cite">{dict.article.restrictedNote}</p>
             </div>
           ) : null}
 
           <div className="rail-card">
             <div className="rail-label">{dict.common.citation}</div>
             <p className="cite">
-              «{version.frontmatter.title}». <em>{project.titles[lang]}</em>,{" "}
+              {dict.article.citationOpen}
+              {version.frontmatter.title}
+              {dict.article.citationClose}.{" "}
+              <em>{project.titles[version.lang]}</em>,{" "}
               {version.frontmatter.datePublished}.
             </p>
           </div>

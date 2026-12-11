@@ -13,10 +13,11 @@ export function ArticleCard({
   lang: Locale;
   dict: Dictionary;
 }) {
+  const isFallback = !article.versions[lang];
   const version = article.versions[lang] ?? article.versions.es;
   if (!version) return null;
 
-  const category = getCategory(article.category);
+  const category = getCategory(article.category, lang);
 
   return (
     <Link
@@ -25,12 +26,17 @@ export function ArticleCard({
     >
       <div className="article-card__meta">
         <span>{category?.label ?? article.category}</span>
+        {isFallback ? <span>{dict.common.inSpanish}</span> : null}
         <time dateTime={version.frontmatter.datePublished}>
           {version.frontmatter.datePublished}
         </time>
       </div>
-      <h3>{version.frontmatter.title}</h3>
-      <p>{version.frontmatter.summary}</p>
+      <h3 lang={isFallback ? "es" : undefined}>
+        {version.frontmatter.title}
+      </h3>
+      <p lang={isFallback ? "es" : undefined}>
+        {version.frontmatter.summary}
+      </p>
       <span className="article-card__cta">{dict.common.readDossier} →</span>
     </Link>
   );

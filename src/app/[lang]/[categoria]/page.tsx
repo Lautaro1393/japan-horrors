@@ -8,7 +8,10 @@ import { EditorialBadge } from "@/components/ui/EditorialBadge";
 import { categories, getCategory } from "@/lib/categories";
 import { getArticlesByCategory, getSourcesByCategory } from "@/lib/content";
 import { isLocale, type Locale } from "@/lib/i18n";
-import { getDictionary } from "@/lib/i18n-dictionary";
+import {
+  getDictionary,
+  hasLocalizedDictionary,
+} from "@/lib/i18n-dictionary";
 import { socialImage } from "@/lib/site";
 
 export function generateStaticParams() {
@@ -22,7 +25,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { lang, categoria } = await params;
   if (!isLocale(lang)) return {};
-  const category = getCategory(categoria);
+  const category = getCategory(categoria, lang);
   if (!category) return {};
 
   const robots =
@@ -64,7 +67,7 @@ export default async function CategoryPage({
   const { lang, categoria } = await params;
   if (!isLocale(lang)) notFound();
 
-  const category = getCategory(categoria);
+  const category = getCategory(categoria, lang);
   if (!category) notFound();
 
   const dict = getDictionary(lang);
@@ -73,18 +76,23 @@ export default async function CategoryPage({
 
   return (
     <>
-      <TranslationBanner
-        lang={lang as Locale}
-        href={`/es/${category.slug}`}
-      />
+      {hasLocalizedDictionary(lang) ? null : (
+        <TranslationBanner
+          lang={lang as Locale}
+          href={`/es/${category.slug}`}
+        />
+      )}
       <header className="wrap category-head">
-        <nav className="breadcrumb" aria-label="Ruta de navegación">
-          <Link href={`/${lang}`}>Inicio</Link>
+        <nav
+          className="breadcrumb"
+          aria-label={dict.article.breadcrumbAria}
+        >
+          <Link href={`/${lang}`}>{dict.category.home}</Link>
           <span aria-hidden="true">/</span>
           {category.label}
         </nav>
         <EditorialBadge
-          label="Eje temático"
+          label={dict.category.kicker}
           stampText={category.period}
         />
         <h1>{category.label}</h1>
@@ -93,11 +101,13 @@ export default async function CategoryPage({
 
       <section className="wrap category-section">
         <div className="section-head">
-          <div className="mono">Artículos</div>
+          <div className="mono">{dict.category.articles}</div>
           <h2>
             {articles.length > 0
               ? `${articles.length} ${
-                  articles.length === 1 ? "artículo" : "artículos"
+                  articles.length === 1
+                    ? dict.common.article
+                    : dict.common.articles
                 }`
               : dict.common.inPreparation}
           </h2>
@@ -114,25 +124,30 @@ export default async function CategoryPage({
             ))}
           </div>
         ) : (
-          <p className="empty">
-            Todavía no hay artículos publicados en este eje. Estamos reuniendo
-            fuentes y documentación para el próximo dossier.
-          </p>
+          <p className="empty">{dict.category.emptyArticles}</p>
         )}
       </section>
 
       {sources.length > 0 ? (
         <section className="wrap category-section">
           <div className="section-head">
-            <div className="mono">Fuentes del eje</div>
+            <div className="mono">{dict.category.sources}</div>
             <h2>
-              {sources.length} {sources.length === 1 ? "fuente" : "fuentes"}{" "}
-              verificadas
+              {sources.length}{" "}
+              {sources.length === 1
+                ? dict.common.source
+                : dict.common.sources}{" "}
+              {dict.category.verifiedSuffix}
             </h2>
           </div>
           <div className="bib-grid">
             {sources.map((source) => (
-              <SourceCard key={source.slug} source={source} dict={dict} />
+              <SourceCard
+                key={source.slug}
+                source={source}
+                dict={dict}
+                lang={lang}
+              />
             ))}
           </div>
         </section>
@@ -141,9 +156,15 @@ export default async function CategoryPage({
       {articles.length === 0 && sources.length === 0 ? (
         <section className="wrap category-empty">
           <p>
-            Este eje está en preparación. Mientras tanto, podés consultar la{" "}
-            <Link href={`/${lang}/biblioteca`}>biblioteca de fuentes</Link> y la{" "}
-            <Link href={`/${lang}/metodologia`}>metodología editorial</Link>.
+            {dict.category.emptyAxisStart}
+            <Link href={`/${lang}/biblioteca`}>
+              {dict.category.emptyAxisLink}
+            </Link>
+            {dict.category.emptyAxisMiddle}
+            <Link href={`/${lang}/metodologia`}>
+              {dict.category.emptyAxisLink2}
+            </Link>
+            {dict.category.emptyAxisEnd}
           </p>
         </section>
       ) : null}

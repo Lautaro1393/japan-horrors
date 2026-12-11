@@ -1,16 +1,14 @@
-export function SensitiveBanner() {
+import type { Dictionary } from "@/lib/i18n-dictionary";
+
+export function SensitiveBanner({ dict }: { dict: Dictionary }) {
   return (
     <div className="sensitive">
       <span className="glyph" aria-hidden="true">
         !
       </span>
       <div>
-        <div className="label">Contenido sensible</div>
-        <p>
-          Este documento contiene descripciones históricas de violencia de
-          guerra y crímenes contra la humanidad. Se presenta con fines de
-          investigación y memoria pública.
-        </p>
+        <div className="label">{dict.sensitive.label}</div>
+        <p>{dict.sensitive.body}</p>
       </div>
     </div>
   );

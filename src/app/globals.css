@@ -533,6 +533,14 @@ a:hover {
   color: var(--seal);
 }
 
+.manifesto-note {
+  margin-top: 12px;
+  max-width: 24ch;
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
 .manifesto-copy {
   max-width: 62ch;
   font-family: var(--serif-stack);

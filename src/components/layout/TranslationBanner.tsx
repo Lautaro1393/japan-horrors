@@ -15,7 +15,7 @@ export function TranslationBanner({
   return (
     <div className="i18n-banner">
       <span>{dict.common.translationBanner}</span>
-      <Link href={href}>Ver en español</Link>
+      <Link href={href}>{dict.common.viewInSpanish}</Link>
     </div>
   );
 }
