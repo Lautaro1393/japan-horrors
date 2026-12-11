@@ -1,9 +1,11 @@
 import Link from "next/link";
 import type { Locale } from "@/lib/i18n";
+import { getDictionary } from "@/lib/i18n-dictionary";
 import { getProject } from "@/lib/project";
 
 export function Footer({ lang }: { lang: Locale }) {
   const { titles } = getProject();
+  const dict = getDictionary(lang);
 
   return (
     <footer className="site-footer">
@@ -17,16 +19,17 @@ export function Footer({ lang }: { lang: Locale }) {
               {titles[lang]}
             </strong>
             <br />
-            Proyecto independiente de investigación histórica y memoria pública.
+            {dict.footer.description}
             <br />
-            Publicación en español, inglés, chino, coreano y japonés.
+            {dict.footer.languages}
           </p>
         </div>
         <div className="footer-meta">
           ES · EN · 中文 · 한국어 · 日本語
           <br />
-          <Link href={`/${lang}/biblioteca`}>Biblioteca</Link> ·{" "}
-          <Link href={`/${lang}/metodologia`}>Metodología</Link> · MIT
+          <Link href={`/${lang}/biblioteca`}>{dict.footer.library}</Link> ·{" "}
+          <Link href={`/${lang}/metodologia`}>{dict.footer.methodology}</Link> ·
+          MIT
           <br />
           © 2026
         </div>

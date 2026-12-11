@@ -8,6 +8,7 @@ import { Header } from "@/components/layout/Header";
 import { ReadingProgress } from "@/components/layout/ReadingProgress";
 import { InkDivider } from "@/components/ui/InkDivider";
 import { isLocale, locales, type Locale } from "@/lib/i18n";
+import { getDictionary, uiLocale } from "@/lib/i18n-dictionary";
 import { getProject } from "@/lib/project";
 import { siteUrl, socialImage } from "@/lib/site";
 
@@ -52,8 +53,7 @@ export async function generateMetadata({
 
   const { titles } = getProject();
   const isPreview = process.env.VERCEL_ENV === "preview";
-  const description =
-    "Proyecto independiente de investigación histórica, documentación y memoria pública. Un archivo abierto en cinco idiomas.";
+  const description = getDictionary(lang).common.metaDescription;
 
   return {
     metadataBase: new URL(siteUrl),
@@ -92,15 +92,16 @@ export default async function LocaleLayout({
 }) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
+  const dict = getDictionary(lang);
 
   return (
     <html
-      lang="es"
+      lang={uiLocale(lang)}
       className={`${sans.variable} ${serif.variable} ${mono.variable}`}
     >
       <body>
         <a className="skip" href="#contenido">
-          Saltar al contenido
+          {dict.common.skipToContent}
         </a>
         <ReadingProgress />
         <Header lang={lang as Locale} />

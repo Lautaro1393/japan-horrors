@@ -1,4 +1,4 @@
-import type { ComponentType, ReactNode } from "react";
+import { createElement, type ComponentType, type ReactNode } from "react";
 import { compileMDX } from "next-mdx-remote/rsc";
 import rehypeSlug from "rehype-slug";
 import remarkGfm from "remark-gfm";
@@ -6,12 +6,8 @@ import { visit } from "unist-util-visit";
 import { EditorialNote } from "@/components/mdx/EditorialNote";
 import { PrimarySourceQuote } from "@/components/mdx/PrimarySourceQuote";
 import { SensitiveImage } from "@/components/mdx/SensitiveImage";
-
-const components: Record<string, ComponentType<any>> = {
-  PrimarySourceQuote,
-  EditorialNote,
-  SensitiveImage,
-};
+import type { Locale } from "./i18n";
+import { getDictionary } from "./i18n-dictionary";
 
 function rewriteWorkspaceLinks() {
   return (tree: any) => {
@@ -24,7 +20,7 @@ function rewriteWorkspaceLinks() {
   };
 }
 
-function localizeFootnotes() {
+function localizeFootnotes(labels: { label: string; back: string }) {
   return (tree: any) => {
     visit(
       tree,
@@ -36,7 +32,7 @@ function localizeFootnotes() {
         ) {
           if (parent) {
             parent.properties = parent.properties ?? {};
-            parent.properties["aria-label"] = "Notas al pie";
+            parent.properties["aria-label"] = labels.label;
           }
           if (parent && typeof index === "number") {
             parent.children.splice(index, 1);
@@ -51,21 +47,42 @@ function localizeFootnotes() {
               "data-footnote-backref",
             ));
         if (isBackref) {
-          node.properties["aria-label"] = "Volver al texto";
+          node.properties["aria-label"] = labels.back;
         }
       },
     );
   };
 }
 
-export async function renderMdx(source: string): Promise<ReactNode> {
+export async function renderMdx(
+  source: string,
+  locale: Locale = "es",
+): Promise<ReactNode> {
+  const dict = getDictionary(locale);
+  const components: Record<string, ComponentType<any>> = {
+    PrimarySourceQuote: (props) =>
+      createElement(PrimarySourceQuote, { ...props, locale }),
+    EditorialNote: (props) =>
+      createElement(EditorialNote, { ...props, locale }),
+    SensitiveImage: (props) =>
+      createElement(SensitiveImage, { ...props, locale }),
+  };
+
   const { content } = await compileMDX({
     source,
     components,
     options: {
       mdxOptions: {
         remarkPlugins: [remarkGfm],
-        rehypePlugins: [rehypeSlug, rewriteWorkspaceLinks, localizeFootnotes],
+        rehypePlugins: [
+          rehypeSlug,
+          rewriteWorkspaceLinks,
+          () =>
+            localizeFootnotes({
+              label: dict.article.footnoteLabel,
+              back: dict.article.backToText,
+            }),
+        ],
       },
     },
   });

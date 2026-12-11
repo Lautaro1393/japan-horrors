@@ -10,17 +10,17 @@ export function Header({ lang }: { lang: Locale }) {
     <header className="site-header">
       <div className="wrap header-inner">
         <Link className="brand" href={`/${lang}`}>
-          Memorial documental{" "}
+          {dict.brand}{" "}
           <span className="hanko" aria-hidden="true">
             史
           </span>
         </Link>
-        <nav className="site-nav" aria-label="Secciones">
+        <nav className="site-nav" aria-label={dict.nav.sections}>
           <Link href={`/${lang}`}>{dict.nav.home}</Link>
           <Link href={`/${lang}#ejes`}>{dict.nav.axes}</Link>
           <Link href={`/${lang}/biblioteca`}>{dict.nav.library}</Link>
         </nav>
-        <LanguageSwitcher current={lang} />
+        <LanguageSwitcher current={lang} label={dict.nav.languages} />
       </div>
     </header>
   );

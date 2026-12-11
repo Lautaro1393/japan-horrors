@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import type { Locale } from "@/lib/i18n";
+import { getDictionary } from "@/lib/i18n-dictionary";
 
 export function SensitiveImage({
   src,
@@ -9,6 +11,7 @@ export function SensitiveImage({
   credit,
   license,
   sensitive = true,
+  locale = "es",
 }: {
   src: string;
   alt: string;
@@ -16,8 +19,10 @@ export function SensitiveImage({
   credit: string;
   license: string;
   sensitive?: boolean;
+  locale?: Locale;
 }) {
   const [revealed, setRevealed] = useState(!sensitive);
+  const dict = getDictionary(locale);
 
   return (
     <figure className={`sensitive-image${revealed ? "" : " is-veiled"}`}>
@@ -26,7 +31,7 @@ export function SensitiveImage({
         <img src={src} alt={alt} />
         {!revealed ? (
           <button type="button" onClick={() => setRevealed(true)}>
-            Mostrar documento visual
+            {dict.article.revealImage}
           </button>
         ) : null}
       </div>

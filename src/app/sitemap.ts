@@ -1,13 +1,14 @@
 import type { MetadataRoute } from "next";
 import { categories } from "@/lib/categories";
-import { getArticles } from "@/lib/content";
+import { getArticles, getReviewedLocales } from "@/lib/content";
 import { absoluteUrl } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const articles = getArticles();
 
-  // Solo URLs canónicas indexables en español. Las rutas de otros idiomas
-  // son fallback noindex hasta tener traducciones revisadas.
+  // Las páginas de inicio, ejes, biblioteca y metodología solo se indexan
+  // en español. De cada artículo se incluyen únicamente los idiomas cuya
+  // versión ya fue revisada y, por lo tanto, puede servirse en producción.
   return [
     {
       url: absoluteUrl("/es"),
@@ -19,16 +20,23 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),
-    ...articles.map((article) => ({
-      url: absoluteUrl(`/es/${article.category}/${article.slug}`),
-      lastModified: new Date(
-        article.versions.es?.frontmatter.lastUpdated ??
-          article.versions.es?.frontmatter.datePublished ??
-          Date.now(),
-      ),
-      changeFrequency: "monthly" as const,
-      priority: 0.9,
-    })),
+    ...articles.flatMap((article) =>
+      getReviewedLocales(article).map((locale) => {
+        const version = article.versions[locale];
+        return {
+          url: absoluteUrl(
+            `/${locale}/${article.category}/${article.slug}`,
+          ),
+          lastModified: new Date(
+            version?.frontmatter.lastUpdated ??
+              version?.frontmatter.datePublished ??
+              Date.now(),
+          ),
+          changeFrequency: "monthly" as const,
+          priority: 0.9,
+        };
+      }),
+    ),
     {
       url: absoluteUrl("/es/biblioteca"),
       changeFrequency: "monthly",

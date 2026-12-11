@@ -1,4 +1,6 @@
 import type { ReactNode } from "react";
+import type { Locale } from "@/lib/i18n";
+import { getDictionary } from "@/lib/i18n-dictionary";
 
 export function PrimarySourceQuote({
   author,
@@ -6,6 +8,7 @@ export function PrimarySourceQuote({
   archive,
   code,
   url,
+  locale = "es",
   children,
 }: {
   author?: string;
@@ -13,8 +16,10 @@ export function PrimarySourceQuote({
   archive?: string;
   code?: string;
   url?: string;
+  locale?: Locale;
   children: ReactNode;
 }) {
+  const dict = getDictionary(locale);
   return (
     <figure className="source-card">
       <div className="source-card__head">
@@ -27,7 +32,7 @@ export function PrimarySourceQuote({
         {date ? <time dateTime={date}>{date}</time> : null}
         {url ? (
           <a href={url} target="_blank" rel="noopener noreferrer">
-            Ver en el archivo ↗
+            {dict.article.viewInArchive} ↗
           </a>
         ) : null}
       </figcaption>

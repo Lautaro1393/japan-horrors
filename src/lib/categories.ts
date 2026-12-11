@@ -1,3 +1,5 @@
+import type { Locale } from "./i18n";
+
 export const categorySlugs = [
   "historia-cultural",
   "colonialismo",
@@ -74,8 +76,69 @@ export const categories: Category[] = [
   },
 ];
 
-export function getCategory(slug: string): Category | undefined {
-  return categories.find((category) => category.slug === slug);
+const categoryCopyEn: Record<
+  CategorySlug,
+  Pick<Category, "label" | "short" | "intro">
+> = {
+  "historia-cultural": {
+    label: "Cultural history",
+    short: "China, Korea and the historical formation of Japan.",
+    intro:
+      "Transmission of writing, Buddhism, technologies, arts and knowledge from China and the Korean peninsula to the Japanese archipelago. Distinguishing transmission, adaptation and independent developments.",
+  },
+  colonialismo: {
+    label: "Colonialism",
+    short: "Korea and other territories under Japanese rule.",
+    intro:
+      "Official documents, administrative records, period press, testimonies, Korean archives and historiographical studies on Japanese colonial rule.",
+  },
+  nankin: {
+    label: "Nanjing",
+    short: "Documents, testimonies, photographs and historiographical debates.",
+    intro:
+      "Contemporary documents, diaries, photographs, Safety Zone reports and academic studies on the Nanjing Massacre, 1937–1938.",
+  },
+  "unidad-731": {
+    label: "Unit 731",
+    short: "Research, archives and academic studies.",
+    intro:
+      "Academic studies, archives and verified documentation on human experimentation and biological warfare, with their historiographical controversies and documentary limits.",
+  },
+  "explotacion-sexual-en-la-guerra": {
+    label: "Women subjected to sexual exploitation during the war",
+    short: "Testimonies, documentation and historical context.",
+    intro:
+      "Testimonies, government documents, international reports and specialized studies, with careful terminology and dignified treatment of survivors.",
+  },
+  "historia-y-educacion": {
+    label: "History and education",
+    short: "School textbooks, public memory and controversies.",
+    intro:
+      "Specific controversies over school textbooks, public memory and education, with dates, actors, primary sources and context.",
+  },
+  "japon-contemporaneo": {
+    label: "Contemporary Japan",
+    short: "Justice, politics and current issues of historical memory.",
+    intro:
+      "Contemporary debates on justice, politics and historical memory in Japan, without generalizing about Japanese society as a whole.",
+  },
+};
+
+export function getCategories(lang: Locale = "es"): Category[] {
+  if (lang === "en") {
+    return categories.map((category) => ({
+      ...category,
+      ...categoryCopyEn[category.slug],
+    }));
+  }
+  return categories;
+}
+
+export function getCategory(
+  slug: string,
+  lang: Locale = "es",
+): Category | undefined {
+  return getCategories(lang).find((category) => category.slug === slug);
 }
 
 export function isCategorySlug(value: string): value is CategorySlug {

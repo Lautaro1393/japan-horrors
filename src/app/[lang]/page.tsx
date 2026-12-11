@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { ArticleCard } from "@/components/article/ArticleCard";
 import { TranslationBanner } from "@/components/layout/TranslationBanner";
 import { EditorialBadge } from "@/components/ui/EditorialBadge";
-import { categories } from "@/lib/categories";
+import { getCategories } from "@/lib/categories";
 import {
   getArticles,
   getArticlesByCategory,
@@ -12,7 +12,10 @@ import {
   getSourcesByCategory,
 } from "@/lib/content";
 import { isLocale, type Locale } from "@/lib/i18n";
-import { getDictionary } from "@/lib/i18n-dictionary";
+import {
+  getDictionary,
+  hasLocalizedDictionary,
+} from "@/lib/i18n-dictionary";
 import { getProject } from "@/lib/project";
 import { siteUrl, socialImage } from "@/lib/site";
 
@@ -28,8 +31,7 @@ export async function generateMetadata({
   const robots = isFallback
     ? { index: false, follow: true }
     : undefined;
-  const description =
-    "Proyecto independiente de investigación histórica, documentación y memoria pública. Un archivo abierto en cinco idiomas.";
+  const description = getDictionary(lang).common.metaDescription;
   return {
     title: { absolute: titles[lang] },
     description,
@@ -69,6 +71,7 @@ export default async function HomePage({
 
   const project = getProject();
   const dict = getDictionary(lang as Locale);
+  const categories = getCategories(lang);
   const articles = getArticles();
   const sources = getSources();
   const featured = articles[0];
@@ -76,11 +79,10 @@ export default async function HomePage({
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: project.titles.es,
+    name: project.titles[lang],
     url: siteUrl,
-    inLanguage: "es",
-    description:
-      "Proyecto independiente de investigación histórica, documentación y memoria pública.",
+    inLanguage: lang,
+    description: dict.home.deck,
   };
 
   return (
@@ -89,11 +91,13 @@ export default async function HomePage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <TranslationBanner lang={lang as Locale} href="/es" />
+      {hasLocalizedDictionary(lang) ? null : (
+        <TranslationBanner lang={lang as Locale} href="/es" />
+      )}
       <section className="home-hero">
         <div className="wrap">
           <EditorialBadge
-            label="Proyecto independiente de memoria pública"
+            label={dict.home.badge}
             stampText="1895–1945"
           />
           <h1
@@ -102,10 +106,7 @@ export default async function HomePage({
           >
             {project.titles[lang]}
           </h1>
-          <p className="home-deck">
-            Un archivo abierto en cinco idiomas dedicado a investigar, reunir
-            documentos y difundir testimonios históricos.
-          </p>
+          <p className="home-deck">{dict.home.deck}</p>
           <div className="home-actions">
             <Link className="btn-primary" href="#ejes">
               {dict.common.exploreAxes} →
@@ -126,6 +127,9 @@ export default async function HomePage({
         <div className="wrap manifesto-grid">
           <div className="manifesto-label">
             <h2 className="mono">{dict.common.manifiesto}</h2>
+            {dict.home.manifestoNote ? (
+              <p className="manifesto-note">{dict.home.manifestoNote}</p>
+            ) : null}
           </div>
           <div
             className="manifesto-copy"
@@ -141,12 +145,9 @@ export default async function HomePage({
       <section id="ejes" className="home-axes">
         <div className="wrap">
           <div className="section-head">
-            <div className="mono">Ejes de trabajo</div>
-            <h2>Los siete ejes</h2>
-            <p>
-              Siete puertas de entrada al archivo. Cada eje reúne artículos,
-              fuentes y documentación verificable.
-            </p>
+            <div className="mono">{dict.home.axesKicker}</div>
+            <h2>{dict.home.axesTitle}</h2>
+            <p>{dict.home.axesDescription}</p>
           </div>
           <div className="axis-grid">
             {categories.map((category) => {
@@ -169,11 +170,15 @@ export default async function HomePage({
                       <>
                         <span>
                           {articleCount}{" "}
-                          {articleCount === 1 ? "artículo" : "artículos"}
+                          {articleCount === 1
+                            ? dict.common.article
+                            : dict.common.articles}
                         </span>
                         <span>
                           {sourceCount}{" "}
-                          {sourceCount === 1 ? "fuente" : "fuentes"}
+                          {sourceCount === 1
+                            ? dict.common.source
+                            : dict.common.sources}
                         </span>
                       </>
                     )}
@@ -199,12 +204,14 @@ export default async function HomePage({
       <section className="home-library">
         <div className="wrap home-library__inner">
           <div>
-            <div className="mono">Biblioteca</div>
-            <h2>{sources.length} fuentes verificadas</h2>
-            <p>
-              Archivos digitales, artículos académicos y guías bibliotecarias,
-              con autor, fecha, derechos y enlace de origen.
-            </p>
+            <div className="mono">{dict.home.libraryKicker}</div>
+            <h2>
+              {dict.home.libraryTitle.replace(
+                "{count}",
+                String(sources.length),
+              )}
+            </h2>
+            <p>{dict.home.libraryDescription}</p>
           </div>
           <Link className="btn-secondary" href={`/${lang}/biblioteca`}>
             {dict.common.browseLibrary} →

@@ -16,7 +16,8 @@
 - 8 fuentes verificadas y 2 fichas de imagen (solo enlace, derechos restringidos).
 - SEO técnico: canonical, hreflang, sitemap, robots, JSON-LD y tarjeta social 1200×630.
 - Compuerta de publicación por artículo y por idioma; producción pública y previews protegidos.
-- Interfaz y etiquetas de ejes solo en español; diccionarios `en`, `zh`, `ko`, `ja` pendientes.
+- Interfaz y etiquetas de ejes en español e inglés; diccionarios `zh`, `ko`, `ja` pendientes.
+- Páginas inglesas de inicio, ejes, biblioteca y metodología localizadas, pero aún `noindex` hasta revisar el contenido editorial que muestran.
 - Traducciones revisadas, imágenes propias y dominio propio: pendientes.
 
 ## Fase 1: cimientos técnicos y sistema de diseño `[P0]`
@@ -27,7 +28,8 @@
 - [x] **[DEV]** Configurar la paleta de `_shared/diseno.md` (`#F7F5F0`, `#1A1918`, `#8B2626`, `#233D4D`) como tokens en `globals.css`.
 - [x] **[DEV]** Configurar carga optimizada de fuentes `Noto Serif`, `Noto Sans` y `JetBrains Mono` vía `next/font/google`.
 - [x] **[DEV]** Implementar enrutamiento dinámico por idioma (`src/app/[lang]/...`) con soporte para `es`, `en`, `zh`, `ko`, `ja`.
-- [ ] **[DEV]** Crear diccionarios de interfaz para los cinco idiomas (`es` listo; faltan `en`, `zh`, `ko`, `ja`). Traducir también las etiquetas de los siete ejes.
+- [x] **[DEV]** Crear diccionarios de interfaz y etiquetas de los siete ejes para `es` y `en`.
+- [ ] **[DEV]** Crear diccionarios de interfaz y etiquetas de los ejes para `zh`, `ko` y `ja`.
 - [x] **[DEV]** Construir `Header` institucional con el selector de idioma nativo (`Español · English · 中文 · 한국어 · 日本語`) y menú de navegación responsive.
 - [x] **[DEV]** Construir `Footer` con declaración de proyecto independiente, licencia y enlaces rápidos.
 
@@ -68,7 +70,7 @@
 - [ ] **[EDIT]** **Eje F (Memoria y educación):** documentar controversias sobre libros escolares y debates contemporáneos.
 - [x] **[DEV]** Formatear y subir cada artículo aprobado a `03_articulos/<slug>/articulo.<lang>.mdx` verificando notas al pie y fuentes.
 - [ ] **[EDIT]** Traducir el dossier de Nankín a `en`, `zh`, `ko` y `ja`; un hablante competente revisa y marca `verified`.
-- [ ] **[DEV]** Localizar la interfaz y las etiquetas de los ejes para que el artículo traducido no aparezca sobre una interfaz en español.
+- [x] **[DEV]** Localizar la interfaz y las etiquetas de los ejes para que el artículo traducido no aparezca sobre una interfaz en español (`en` listo; faltan `zh`, `ko`, `ja`).
 
 ## Fase 5: gestión de archivos visuales y derechos `[P2]`
 
