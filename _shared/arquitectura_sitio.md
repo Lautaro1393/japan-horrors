@@ -30,7 +30,7 @@ La app vive en la raíz del repo (`src/`). `03_articulos/` es la fuente canónic
 ```text
 src/
 ├── app/[lang]/...
-├── components/{layout,mdx,article,home,library}/
+├── components/{layout,mdx,article,home,library,ui}/
 ├── dictionaries/
 └── lib/{content,i18n,schema}.ts
 03_articulos/            fuente canónica (un registro por artículo)

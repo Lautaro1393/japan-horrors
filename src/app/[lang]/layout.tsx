@@ -7,6 +7,7 @@ import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { ReadingProgress } from "@/components/layout/ReadingProgress";
 import { TranslationBanner } from "@/components/layout/TranslationBanner";
+import { InkDivider } from "@/components/ui/InkDivider";
 import { isLocale, locales, type Locale } from "@/lib/i18n";
 import { getProject } from "@/lib/project";
 import { siteUrl } from "@/lib/site";
@@ -90,6 +91,7 @@ export default async function LocaleLayout({
         <Header lang={lang as Locale} />
         <TranslationBanner lang={lang as Locale} />
         <main id="contenido">{children}</main>
+        <InkDivider filterId="sumi-footer" />
         <Footer lang={lang as Locale} />
       </body>
     </html>

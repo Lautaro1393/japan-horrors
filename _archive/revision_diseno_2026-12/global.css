@@ -1,0 +1,64 @@
+/* src/app/globals.css */
+@layer base {
+  body {
+    background-color: #f7f5f0;
+    color: #1a1918;
+    position: relative;
+  }
+
+  /* Capa de textura de papel global */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 50;
+    opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paperNoise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paperNoise)'/%3E%3C/svg%3E");
+  }
+}
+
+/* Clases utilitarias para formas de tinta y sellos */
+.ink-button {
+  background-color: #1a1918;
+  color: #f7f5f0;
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
+}
+
+.ink-button:hover {
+  transform: scale(1.02);
+  background-color: #2b2927;
+}
+
+.hanko-stamp {
+  border: 1.5px solid #8b2626;
+  color: #8b2626;
+  font-family: var(--font-mono), monospace;
+  letter-spacing: 0.08em;
+  padding: 2px 6px;
+  display: inline-block;
+  transform: rotate(-1.5deg);
+  box-shadow: inset 0 0 0 0.5px rgba(139, 38, 38, 0.3);
+}
+
+
+.lang-active {
+  position: relative;
+  font-weight: 600;
+  color: #1a1918;
+}
+
+.lang-active::after {
+  content: "";
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  bottom: -4px;
+  height: 2.5px;
+  background-color: #1a1918;
+  border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+  transform: rotate(-0.8deg);
+}

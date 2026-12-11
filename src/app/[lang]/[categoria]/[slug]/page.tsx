@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SensitiveBanner } from "@/components/article/SensitiveBanner";
 import { TableOfContents } from "@/components/article/TableOfContents";
+import { EditorialBadge } from "@/components/ui/EditorialBadge";
 import { getCategory } from "@/lib/categories";
 import {
   getArticleParams,
@@ -168,13 +169,10 @@ export default async function ArticlePage({
           <span aria-hidden="true">/</span>
           Dossier
         </nav>
-        <div className="kicker">
-          <span className="line" />
-          Dossier documental
-          {category.period ? (
-            <span className="stamp">{category.period}</span>
-          ) : null}
-        </div>
+        <EditorialBadge
+          label="Dossier documental"
+          stampText={category.period}
+        />
         <h1>{version.frontmatter.title}</h1>
         {version.frontmatter.subtitle ? (
           <p className="deck">{version.frontmatter.subtitle}</p>
