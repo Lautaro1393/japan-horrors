@@ -1,6 +1,6 @@
 # Arquitectura del sitio — páginas, rutas y contenido
 
-El sitio se construye en `sitio/` cuando arranque el código. `03_articulos/` es la fuente canónica del contenido; `sitio/content/[lang]/` es salida generada, no se edita a mano.
+La app vive en la raíz del repo (`src/`). `03_articulos/` es la fuente canónica del contenido y se lee en build; no hay copia en `content/`.
 
 ## Rutas
 
@@ -20,7 +20,7 @@ El sitio se construye en `sitio/` cuando arranque el código. `03_articulos/` es
 3. **Colonialismo:** Corea y otros territorios bajo dominio japonés.
 4. **Nankín:** documentos, testimonios, fotografías y debates historiográficos.
 5. **Unidad 731:** investigación, archivos y estudios académicos.
-6. **Mujeres de consuelo:** testimonios, documentación y contexto histórico.
+6. **Mujeres sometidas a explotación sexual durante la guerra:** testimonios, documentación y contexto histórico.
 7. **Historia y educación:** libros escolares, memoria pública y controversias.
 8. **Japón contemporáneo:** justicia, política y asuntos actuales de memoria histórica.
 9. **Biblioteca:** documentos, fotografías, bibliografía y metodología.
@@ -28,29 +28,22 @@ El sitio se construye en `sitio/` cuando arranque el código. `03_articulos/` es
 ## Estructura de contenido del sitio
 
 ```text
-sitio/
-├── content/
-│   ├── es/  en/  zh/  ko/  ja/
-│   │   ├── historia-cultural/
-│   │   ├── colonialismo/
-│   │   ├── nankin/
-│   │   ├── unidad-731/
-│   │   ├── mujeres-de-consuelo/
-│   │   ├── historia-y-educacion/
-│   │   └── japon-contemporaneo/
-│   └── data/bibliografia.json
-└── src/
-    ├── app/[lang]/...
-    ├── components/{layout,mdx,ui}/
-    ├── dictionaries/
-    └── lib/{mdx,i18n}.ts
+src/
+├── app/[lang]/...
+├── components/{layout,mdx,article,home,library}/
+├── dictionaries/
+└── lib/{content,i18n,schema}.ts
+03_articulos/            fuente canónica (un registro por artículo)
+01_fuentes/              biblioteca
+00_proyecto/             identidad y manifiesto
+_shared/                 criterios y diseño
 ```
 
 ## Comportamiento
 
-- **Fallback de idioma:** si un artículo no está traducido al idioma activo, se muestra la versión disponible (`es` o `en`) con un aviso superior que indica que la traducción está en proceso.
-- **Biblioteca:** buscador y filtro por tema y por tipo de fuente (`archivo-digital`, `articulo-academico`, `guia-bibliotecaria`), alimentado por `bibliografia.json`.
-- **SEO:** `generateMetadata` por artículo, `hreflang` para los cinco idiomas y `sitemap.xml`.
+- **Fallback de idioma:** si un artículo no está traducido al idioma activo, se muestra la versión `es` con un aviso superior, `lang="es"` en el contenido y canonical a la versión española.
+- **Biblioteca:** buscador y filtro por tema y por tipo de fuente (`archivo-digital`, `articulo-academico`, `guia-bibliotecaria`), alimentado en build desde las fichas de `01_fuentes/`.
+- **SEO:** `generateMetadata` por artículo, canonical y `hreflang` para los cinco idiomas.
 - **Estado de traducción:** badge visible en el índice y en el artículo, desde `translationStatus`.
 
 ## Datos
@@ -59,6 +52,6 @@ sitio/
 - El frontmatter de cada artículo sigue [`esquema_articulo.md`](esquema_articulo.md).
 - Las imágenes se citan desde `02_imagenes/` y nunca se publican sin ficha.
 
-## Pendiente
+## Navegación
 
-- El mockup de inicio muestra la nav «Cronología · Fuentes · Biblioteca», distinta de los siete ejes. Decidir si se agrega una página de cronología.
+La nav es «Inicio · Ejes · Biblioteca»; la metodología vive dentro de Biblioteca. La «Cronología» del mockup queda para una fase posterior.

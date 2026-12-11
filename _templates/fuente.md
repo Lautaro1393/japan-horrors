@@ -1,7 +1,7 @@
 ---
 title: ""
 description: ""
-  # tema: historia-cultural | colonialismo | nankin | unidad-731 | mujeres-de-consuelo | historia-y-educacion | japon-contemporaneo
+  # tema: historia-cultural | colonialismo | nankin | unidad-731 | explotacion-sexual-en-la-guerra | historia-y-educacion | japon-contemporaneo
 tema: ""
   # tipo: archivo-digital | articulo-academico | guia-bibliotecaria | documento | otro
 tipo: ""

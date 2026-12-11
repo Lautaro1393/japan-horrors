@@ -4,10 +4,15 @@
 
 - **Framework:** Next.js (App Router, SSG/ISR para rendimiento y SEO multilingüe).
 - **Lenguaje:** TypeScript en modo strict.
-- **Estilos:** Tailwind CSS.
-- **Contenido:** MDX local (`next-mdx-remote` o `@next/mdx` + `gray-matter` + `remark`/`rehype` para notas al pie y tablas).
+- **Estilos:** Tailwind CSS 4 con configuración CSS-first en `globals.css` (no hay `tailwind.config.ts`).
+- **Contenido:** MDX local (`next-mdx-remote` + `gray-matter` + `remark-gfm` para notas al pie y tablas).
 - **i18n:** subrutas `/es`, `/en`, `/zh`, `/ko`, `/ja`; diccionarios JSON para la interfaz y una carpeta de contenido por idioma.
-- **Despliegue:** Vercel, CI/CD desde GitHub. La app vive en `sitio/`; la raíz del proyecto en Vercel es `sitio/`.
+- **Despliegue:** Vercel, CI/CD desde GitHub. La app vive en la raíz del repo; Vercel usa el repo como root y lee `03_articulos/` en build.
+
+## Fuentes
+
+- Latinas: `next/font` (Noto Serif, Noto Sans, JetBrains Mono).
+- CJK: stack del sistema (`Noto Serif CJK`, `Songti SC`, `Yu Mincho`); no se descargan familias CJK completas.
 
 ## Aceptación técnica
 

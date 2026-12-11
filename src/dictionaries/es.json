@@ -1,0 +1,34 @@
+{
+  "nav": {
+    "home": "Inicio",
+    "axes": "Ejes",
+    "library": "Biblioteca"
+  },
+  "common": {
+    "translationBanner": "Traducción en proceso · Esta página se muestra en español.",
+    "inPreparation": "En preparación",
+    "readDossier": "Leer el dossier",
+    "exploreAxes": "Explorar los ejes",
+    "sources": "fuentes",
+    "articles": "artículos",
+    "verified": "Verificada",
+    "restricted": "Derechos restringidos",
+    "reviewed": "Revisado",
+    "language": "Idioma",
+    "translations": "Traducciones",
+    "pending": "Pendientes",
+    "category": "Eje",
+    "status": "Estado",
+    "citation": "Cómo citar",
+    "visualDocuments": "Documentos visuales",
+    "imageNotReproduced": "Imagen no reproducida",
+    "viewAtYale": "Ver en Yale",
+    "readingTime": "min de lectura",
+    "backHome": "Volver al inicio",
+    "notFound": "Página no encontrada",
+    "manifiesto": "Manifiesto",
+    "browseLibrary": "Consultar la biblioteca",
+    "featured": "Dossier destacado",
+    "axis": "Eje"
+  }
+}

@@ -6,9 +6,9 @@ La lista de campos vive en [`_templates/articulo.mdx`](../_templates/articulo.md
 
 ### `category`
 
-`historia-cultural` · `colonialismo` · `nankin` · `unidad-731` · `mujeres-de-consuelo` · `historia-y-educacion` · `japon-contemporaneo`
+`historia-cultural` · `colonialismo` · `nankin` · `unidad-731` · `explotacion-sexual-en-la-guerra` · `historia-y-educacion` · `japon-contemporaneo`
 
-> Pendiente editorial: el plan A-F define seis áreas de investigación. `japon-contemporaneo` es la séptima categoría del sitio; el área F (memoria, educación y política contemporánea) se reparte entre `historia-y-educacion` y `japon-contemporaneo`. Hay que unificar el copy de «6 ejes» con esta lista.
+El plan A-F define seis áreas de investigación; el sitio publica siete categorías. `japon-contemporaneo` es la séptima; el área F (memoria, educación y política contemporánea) se reparte entre `historia-y-educacion` y `japon-contemporaneo`. La etiqueta visible del eje E es «Mujeres sometidas a explotación sexual durante la guerra».
 
 ### `translationStatus`
 
@@ -31,8 +31,8 @@ Cada entrada lleva `name`, `code` y `url` (URL plana, sin formato Markdown). Un 
 
 ## Pendientes editoriales
 
-- Unificar el copy de «6 ejes» con las siete categorías de arriba.
-- Fijar la terminología del eje E: «mujeres de consuelo» (hoja de ruta, arquitectura) frente a «mujeres sometidas a explotación sexual» (plan A-F).
+- Traducciones revisadas por hablantes competentes.
+- Permisos de reproducción de imágenes.
 
 ## Reglas de estilo
 

@@ -1,0 +1,100 @@
+import type { Metadata, Viewport } from "next";
+import { Noto_Sans, Noto_Serif, JetBrains_Mono } from "next/font/google";
+import { notFound } from "next/navigation";
+import type { ReactNode } from "react";
+import "@/app/globals.css";
+import { Footer } from "@/components/layout/Footer";
+import { Header } from "@/components/layout/Header";
+import { ReadingProgress } from "@/components/layout/ReadingProgress";
+import { TranslationBanner } from "@/components/layout/TranslationBanner";
+import { isLocale, locales, type Locale } from "@/lib/i18n";
+import { getProject } from "@/lib/project";
+
+const sans = Noto_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-sans",
+  display: "swap",
+});
+
+const serif = Noto_Serif({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-serif",
+  display: "swap",
+});
+
+const mono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-mono",
+  display: "swap",
+});
+
+export const viewport: Viewport = {
+  themeColor: "#F7F5F0",
+  width: "device-width",
+  initialScale: 1,
+};
+
+export function generateStaticParams() {
+  return locales.map((lang) => ({ lang }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ lang: string }>;
+}): Promise<Metadata> {
+  const { lang } = await params;
+  if (!isLocale(lang)) return {};
+
+  const { titles } = getProject();
+
+  return {
+    metadataBase: new URL(
+      process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+    ),
+    title: {
+      default: titles[lang],
+      template: `%s — ${titles[lang]}`,
+    },
+    description:
+      "Proyecto independiente de investigación histórica, documentación y memoria pública. Un archivo abierto en cinco idiomas.",
+    alternates: {
+      languages: {
+        ...Object.fromEntries(locales.map((locale) => [locale, `/${locale}`])),
+        "x-default": "/es",
+      },
+    },
+  };
+}
+
+export default async function LocaleLayout({
+  children,
+  params,
+}: {
+  children: ReactNode;
+  params: Promise<{ lang: string }>;
+}) {
+  const { lang } = await params;
+  if (!isLocale(lang)) notFound();
+
+  return (
+    <html
+      lang={lang}
+      className={`${sans.variable} ${serif.variable} ${mono.variable}`}
+    >
+      <body>
+        <a className="skip" href="#contenido">
+          Saltar al contenido
+        </a>
+        <ReadingProgress />
+        <Header lang={lang as Locale} />
+        <TranslationBanner lang={lang as Locale} />
+        <main id="contenido">{children}</main>
+        <Footer lang={lang as Locale} />
+      </body>
+    </html>
+  );
+}

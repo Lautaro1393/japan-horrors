@@ -3,7 +3,7 @@ title: "Nankín, 1937-1938: qué documenta el archivo de Yale"
 description: "Dossier sobre el fondo digital de Yale: testigos occidentales, documentos y límites."
   # status: borrador | revisado | traducido | publicado
 status: "revisado"
-  # eje: historia-cultural | colonialismo | nankin | unidad-731 | mujeres-de-consuelo | historia-y-educacion | japon-contemporaneo
+  # eje: historia-cultural | colonialismo | nankin | unidad-731 | explotacion-sexual-en-la-guerra | historia-y-educacion | japon-contemporaneo
 eje: "nankin"
 slug: "nankin-archivo-yale"
   # idiomas: es | en | zh | ko | ja

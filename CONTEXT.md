@@ -29,6 +29,10 @@ Una ficha nace como copia de su plantilla en `_templates/`; no se escribe de cer
 
 `_shared/` guarda lo estable: criterios editoriales, esquema del artículo, diseño, arquitectura del sitio y stack. Se lee; no se reescribe durante una corrida.
 
+## La app
+
+La app Next.js vive en `src/` y lee `03_articulos/`, `01_fuentes/` y `00_proyecto/` en build. No hay copia de contenido en `content/`.
+
 ## El estado
 
 El estado es lo que existe: fichas con `status: verificada`, imágenes con `derechos: verificado`, artículos con `check.md` en `pass` y traducciones con `translationStatus: verified`. No se lleva en un archivo aparte.
