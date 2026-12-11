@@ -12,5 +12,7 @@ pass
 
 ## Observaciones
 
-- Check mecánico y de fuentes: `pass`. La revisión humana y las traducciones siguen pendientes antes de publicar.
+- Check mecánico y de fuentes: `pass`.
+- Revisión humana: aprobada el 2026-12-11.
+- Traducciones pendientes.
 - No hay citas textuales de cartas: los PDF son escaneos sin capa de texto.

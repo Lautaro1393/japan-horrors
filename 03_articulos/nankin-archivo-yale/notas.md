@@ -9,7 +9,7 @@
 
 ## Pendiente
 
-- Revisión humana del texto y de la terminología.
+- Revisión humana aprobada el 2026-12-11.
 - Transcribir 2-3 cartas (NMP0016, NMP0034, NMP0063) para una segunda versión con citas primarias.
 - Traducciones a `en`, `zh`, `ko` y `ja`.
 - Permiso de Yale para reproducir imágenes.

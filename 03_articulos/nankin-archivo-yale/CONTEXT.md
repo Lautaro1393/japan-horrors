@@ -2,7 +2,7 @@
 title: "Nankín, 1937-1938: qué documenta el archivo de Yale"
 description: "Dossier sobre el fondo digital de Yale: testigos occidentales, documentos y límites."
   # status: borrador | revisado | traducido | publicado
-status: "revisado"
+status: "publicado"
   # eje: historia-cultural | colonialismo | nankin | unidad-731 | explotacion-sexual-en-la-guerra | historia-y-educacion | japon-contemporaneo
 eje: "nankin"
 slug: "nankin-archivo-yale"
@@ -25,7 +25,7 @@ check: "pass"
 - [Terms of Use – Yale Divinity Library](../../01_fuentes/yale-nanking-terms.md)
 
 ## Estado
-Revisado; falta revisión humana, traducciones y permisos de imagen antes de publicar.
+Publicado. Revisión humana aprobada el 2026-12-11; traducciones y permisos de imagen pendientes.
 
 ## Publicación
 - `npm run dev` y los previews de Vercel muestran `revisado`.
