@@ -6,11 +6,10 @@ import "@/app/globals.css";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { ReadingProgress } from "@/components/layout/ReadingProgress";
-import { TranslationBanner } from "@/components/layout/TranslationBanner";
 import { InkDivider } from "@/components/ui/InkDivider";
 import { isLocale, locales, type Locale } from "@/lib/i18n";
 import { getProject } from "@/lib/project";
-import { siteUrl } from "@/lib/site";
+import { siteUrl, socialImage } from "@/lib/site";
 
 const sans = Noto_Sans({
   subsets: ["latin"],
@@ -53,6 +52,8 @@ export async function generateMetadata({
 
   const { titles } = getProject();
   const isPreview = process.env.VERCEL_ENV === "preview";
+  const description =
+    "Proyecto independiente de investigación histórica, documentación y memoria pública. Un archivo abierto en cinco idiomas.";
 
   return {
     metadataBase: new URL(siteUrl),
@@ -60,11 +61,25 @@ export async function generateMetadata({
       default: titles[lang],
       template: `%s — ${titles[lang]}`,
     },
-    description:
-      "Proyecto independiente de investigación histórica, documentación y memoria pública. Un archivo abierto en cinco idiomas.",
+    description,
     robots: isPreview
       ? { index: false, follow: false }
       : undefined,
+    openGraph: {
+      type: "website",
+      siteName: titles.es,
+      title: titles[lang],
+      description,
+      url: `/${lang}`,
+      locale: lang,
+      images: [socialImage],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: titles[lang],
+      description,
+      images: [socialImage.url],
+    },
   };
 }
 
@@ -89,7 +104,6 @@ export default async function LocaleLayout({
         </a>
         <ReadingProgress />
         <Header lang={lang as Locale} />
-        <TranslationBanner lang={lang as Locale} />
         <main id="contenido">{children}</main>
         <InkDivider filterId="sumi-footer" />
         <Footer lang={lang as Locale} />

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArticleCard } from "@/components/article/ArticleCard";
+import { TranslationBanner } from "@/components/layout/TranslationBanner";
 import { EditorialBadge } from "@/components/ui/EditorialBadge";
 import { categories } from "@/lib/categories";
 import {
@@ -13,7 +14,7 @@ import {
 import { isLocale, type Locale } from "@/lib/i18n";
 import { getDictionary } from "@/lib/i18n-dictionary";
 import { getProject } from "@/lib/project";
-import { siteUrl } from "@/lib/site";
+import { siteUrl, socialImage } from "@/lib/site";
 
 export async function generateMetadata({
   params,
@@ -27,10 +28,11 @@ export async function generateMetadata({
   const robots = isFallback
     ? { index: false, follow: true }
     : undefined;
+  const description =
+    "Proyecto independiente de investigación histórica, documentación y memoria pública. Un archivo abierto en cinco idiomas.";
   return {
     title: { absolute: titles[lang] },
-    description:
-      "Proyecto independiente de investigación histórica, documentación y memoria pública. Un archivo abierto en cinco idiomas.",
+    description,
     ...(robots ? { robots } : {}),
     alternates: {
       canonical: `/${lang}`,
@@ -38,6 +40,21 @@ export async function generateMetadata({
         es: "/es",
         "x-default": "/es",
       },
+    },
+    openGraph: {
+      type: "website",
+      siteName: titles.es,
+      title: titles[lang],
+      description,
+      url: `/${lang}`,
+      locale: lang,
+      images: [socialImage],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: titles[lang],
+      description,
+      images: [socialImage.url],
     },
   };
 }
@@ -72,6 +89,7 @@ export default async function HomePage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
+      <TranslationBanner lang={lang as Locale} href="/es" />
       <section className="home-hero">
         <div className="wrap">
           <EditorialBadge

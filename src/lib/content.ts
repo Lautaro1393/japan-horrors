@@ -29,6 +29,23 @@ const PUBLISHED_STATUSES =
     ? new Set(["publicado"])
     : new Set(["revisado", "traducido", "publicado"]);
 
+// Una versión solo se sirve en producción si su traducción fue revisada
+// por una persona competente. Los borradores quedan visibles únicamente
+// en desarrollo y previews protegidos, para poder revisarlos.
+const REVIEWED_TRANSLATION_STATUSES = new Set<
+  ArticleFrontmatter["translationStatus"]
+>(["original", "verified"]);
+
+const SERVED_TRANSLATION_STATUSES =
+  process.env.VERCEL_ENV === "production"
+    ? REVIEWED_TRANSLATION_STATUSES
+    : new Set<ArticleFrontmatter["translationStatus"]>([
+        "original",
+        "verified",
+        "in_review",
+        "machine_draft",
+      ]);
+
 function parseWithContext<T>(
   schema: ZodType<T>,
   data: unknown,
@@ -141,22 +158,37 @@ function loadArticle(slug: string): Article | null {
     .toLowerCase();
   if (!firstLine.startsWith("pass")) return null;
 
-  const versions: Partial<Record<Locale, ArticleVersion>> = {};
+  // Se leen y validan todas las versiones, incluidas las que todavía no
+  // pueden publicarse. Así un borrador con errores falla en el build en
+  // lugar de quedar oculto.
+  const allVersions: Partial<Record<Locale, ArticleVersion>> = {};
   for (const lang of locales) {
     const version = readArticleVersion(slug, lang);
-    if (version) versions[lang] = version;
+    if (version) allVersions[lang] = version;
   }
 
-  if (!versions.es) {
-    throw new Error(`El artículo ${slug} no tiene versión canónica en español.`);
-  }
-
-  for (const version of Object.values(versions)) {
+  for (const version of Object.values(allVersions)) {
     if (version && version.frontmatter.category !== record.eje) {
       throw new Error(
         `El artículo ${slug} declara category "${version.frontmatter.category}" pero su registro usa "${record.eje}".`,
       );
     }
+  }
+
+  const versions: Partial<Record<Locale, ArticleVersion>> = {};
+  for (const [lang, version] of Object.entries(allVersions)) {
+    if (
+      version &&
+      SERVED_TRANSLATION_STATUSES.has(version.frontmatter.translationStatus)
+    ) {
+      versions[lang as Locale] = version;
+    }
+  }
+
+  if (!versions.es) {
+    throw new Error(
+      `El artículo ${slug} no tiene una versión canónica en español publicable.`,
+    );
   }
 
   return {

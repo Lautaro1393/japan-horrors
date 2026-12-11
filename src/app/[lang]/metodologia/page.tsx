@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { TranslationBanner } from "@/components/layout/TranslationBanner";
 import { getArticles, getSources } from "@/lib/content";
-import { isLocale } from "@/lib/i18n";
+import { isLocale, type Locale } from "@/lib/i18n";
 import { renderMdx } from "@/lib/mdx";
 import { getCriteriaSource } from "@/lib/project";
+import { socialImage } from "@/lib/site";
 
 export async function generateMetadata({
   params,
@@ -16,11 +18,12 @@ export async function generateMetadata({
 
   const robots =
     lang !== "es" ? { index: false, follow: true } : undefined;
+  const description =
+    "Criterios editoriales, derechos de reproducción y trazabilidad de fuentes del proyecto.";
 
   return {
     title: "Metodología editorial",
-    description:
-      "Criterios editoriales, derechos de reproducción y trazabilidad de fuentes del proyecto.",
+    description,
     ...(robots ? { robots } : {}),
     alternates: {
       canonical: `/${lang}/metodologia`,
@@ -28,6 +31,20 @@ export async function generateMetadata({
         es: "/es/metodologia",
         "x-default": "/es/metodologia",
       },
+    },
+    openGraph: {
+      type: "website",
+      title: "Metodología editorial",
+      description,
+      url: `/${lang}/metodologia`,
+      locale: lang,
+      images: [socialImage],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: "Metodología editorial",
+      description,
+      images: [socialImage.url],
     },
   };
 }
@@ -47,6 +64,7 @@ export default async function MethodologyPage({
 
   return (
     <>
+      <TranslationBanner lang={lang as Locale} href="/es/metodologia" />
       <header className="wrap page-head">
         <nav className="breadcrumb" aria-label="Ruta de navegación">
           <Link href={`/${lang}`}>Inicio</Link>
