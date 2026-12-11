@@ -1,0 +1,15 @@
+---
+title: "Título del artículo"
+subtitle: "Bajada o contexto breve"
+category: "nankin" # Valores: historia-cultural | colonialismo | nankin | unidad-731 | mujeres-de-consuelo | historia-y-educacion | japon-contemporaneo
+datePublished: "2026-12-15"
+lastUpdated: "2026-12-15"
+translationStatus: "verified" # Valores: original | verified | in_review | machine_draft
+translationReviewer: "Iniciales o institución (opcional)"
+sensitiveContent: true # Activa banner de advertencia antes de leer
+summary: "Resumen ejecutivo de 2-3 líneas para tarjetas y metadatos SEO."
+archivalSources:
+  - name: "The Nanking Massacre Project – Yale Divinity Library"
+    code: "YALE-DIV-1937"
+    url: "[https://adhoc.yalepages.org/Collections/Nanking/index.html](https://adhoc.yalepages.org/Collections/Nanking/index.html)"
+---
