@@ -14,8 +14,9 @@
 - Artículo publicado en local: «Nankín, 1937-1938: qué documenta el archivo de Yale».
 - 8 fuentes verificadas y 2 fichas de imagen (solo enlace, derechos restringidos).
 - SEO técnico: canonical, hreflang, sitemap, robots y JSON-LD.
-- Gate de publicación y preview noindex implementados; deploy en Vercel pendiente de conexión.
-- Traducciones revisadas, imágenes propias y despliegue en Vercel: pendientes.
+- Gate de publicación implementado; producción y preview creados en Vercel.
+- El dossier está visible en preview y oculto en producción hasta revisión y `publicado`.
+- Traducciones revisadas, imágenes propias y dominio público: pendientes.
 
 ## Fase 1: cimientos técnicos y sistema de diseño `[P0]`
 
