@@ -223,6 +223,18 @@ export function getArticlesByCategory(category: CategorySlug): Article[] {
   return getArticles().filter((article) => article.category === category);
 }
 
+export function getReviewedLocales(article: Article): Locale[] {
+  return locales.filter((lang) => {
+    const version = article.versions[lang];
+    return (
+      version &&
+      REVIEWED_TRANSLATION_STATUSES.has(
+        version.frontmatter.translationStatus,
+      )
+    );
+  });
+}
+
 export function getArticleView(
   lang: Locale,
   category: string,
