@@ -20,6 +20,18 @@
 - Páginas inglesas de inicio, ejes, biblioteca y metodología localizadas, pero aún `noindex` hasta revisar el contenido editorial que muestran.
 - Traducciones revisadas, imágenes propias y dominio propio: pendientes.
 
+## Cola inmediata
+
+Orden de trabajo acordado. Cada punto vive en su fase; acá solo se prioriza.
+
+1. Revisión humana del dossier en inglés y paso a `verified` (Fase 4).
+2. Publicar la versión inglesa del dossier y agregar `en` a `idiomas` (Fase 4).
+3. Traducir manifiesto, fichas de fuentes y criterios editoriales al inglés para levantar el `noindex` de las páginas inglesas (Fases 3 y 4).
+4. Segundo dossier: Unidad 731, completando 3–5 fuentes académicas (Fase 4).
+5. Diccionarios, ejes y traducciones para `zh`, `ko`, `ja` (Fases 1 y 4).
+6. Permisos de reproducción de Yale y uso de imágenes propias (Fase 5).
+7. Dominio propio y `NEXT_PUBLIC_SITE_URL` (Fase 3).
+
 ## Fase 1: cimientos técnicos y sistema de diseño `[P0]`
 
 *Objetivo: repositorio funcionando, estética aplicada y soporte multilingüe listo antes de cargar textos largos.*
@@ -39,7 +51,8 @@
 
 - [x] **[DEV]** Configurar pipeline MDX (`next-mdx-remote` o `@next/mdx`) con `gray-matter`, `remark-gfm` (tablas y notas al pie) y validación de frontmatter con Zod.
 - [x] **[DEV]** Desarrollar componente `<PrimarySourceQuote />` (ficha azul archivística con autor, fecha, código de archivo y enlace externo).
-- [ ] **[DEV]** Desarrollar componente `<SensitiveImage />` con filtro `blur-xl`, banner de advertencia de contenido sensible y pie de foto obligatorio (procedencia + licencia). Pendiente de derechos de reproducción.
+- [x] **[DEV]** Desarrollar componente `<SensitiveImage />` con velo, aviso de contenido sensible y pie de foto obligatorio (procedencia + licencia).
+- [ ] **[EDIT]** Usar `<SensitiveImage />` solo con imágenes autorizadas y ficha completa; bloqueado por permisos de reproducción.
 - [x] **[DEV]** Desarrollar componente `<EditorialNote />` para separar hechos documentados de debates historiográficos.
 - [x] **[DEV]** Crear plantilla de vista de artículo (`/[lang]/[categoria]/[slug]`) con grilla de 3 columnas (TOC lateral izquierdo sticky + lectura central `65ch` + metadatos).
 - [x] **[DEV]** Implementar sistema de *fallback* de idioma: si un artículo no existe en el idioma activo, mostrar la versión disponible con un banner informativo de estado de traducción.
@@ -57,6 +70,8 @@
 - [x] **[DEV]** Configurar metadatos SEO dinámicos (`generateMetadata`), etiquetas `hreflang` para los 5 idiomas y `sitemap.xml`.
 - [x] **[DEV]** Añadir tarjeta social Open Graph 1200×630 para home, ejes y artículos.
 - [x] **[DEV]** Desplegar entorno de producción en Vercel conectado al repositorio de GitHub.
+- [ ] **[DEV]** Configurar dominio propio y `NEXT_PUBLIC_SITE_URL`; actualizar canonical, sitemap y redirecciones. `[P2]`
+- [ ] **[DEV]** Quitar `noindex` de las páginas inglesas de inicio, ejes, biblioteca y metodología cuando manifiesto, fichas y criterios estén revisados.
 
 ## Fase 4: producción de contenido histórico (por ejes) `[P1 - P2]`
 
@@ -69,7 +84,12 @@
 - [ ] **[EDIT]** **Eje E (Mujeres sometidas a explotación sexual):** redactar marco histórico y testimonios con tratamiento digno y terminología verificada.
 - [ ] **[EDIT]** **Eje F (Memoria y educación):** documentar controversias sobre libros escolares y debates contemporáneos.
 - [x] **[DEV]** Formatear y subir cada artículo aprobado a `03_articulos/<slug>/articulo.<lang>.mdx` verificando notas al pie y fuentes.
-- [ ] **[EDIT]** Traducir el dossier de Nankín a `en`, `zh`, `ko` y `ja`; un hablante competente revisa y marca `verified`.
+- [x] **[EDIT]** Redactar el borrador de traducción al inglés del dossier de Nankín (`articulo.en.mdx`, `translationStatus: in_review`).
+- [ ] **[EDIT]** Revisión de un hablante competente del dossier en inglés; marcar `verified` y completar `translationReviewer`.
+- [ ] **[DEV]** Publicar la versión inglesa: agregar `en` a `idiomas` y verificar el sitemap y el `hreflang`.
+- [ ] **[EDIT]** Traducir el dossier de Nankín a `zh`, `ko` y `ja`; revisión competente por idioma.
+- [ ] **[EDIT]** Traducir las fichas de fuentes al inglés y revisarlas; después a `zh`, `ko` y `ja`.
+- [ ] **[EDIT]** Traducir los criterios editoriales al inglés y revisarlos; después a `zh`, `ko` y `ja`.
 - [x] **[DEV]** Localizar la interfaz y las etiquetas de los ejes para que el artículo traducido no aparezca sobre una interfaz en español (`en` listo; faltan `zh`, `ko`, `ja`).
 
 ## Fase 5: gestión de archivos visuales y derechos `[P2]`
@@ -77,7 +97,7 @@
 *Objetivo: incorporar material gráfico verificando estrictamente la propiedad intelectual.*
 
 - [ ] **[EDIT]** Solicitar permisos de reproducción a **Yale Divinity Library** (y otros archivos) para fotografías históricas específicas.
-- [ ] **[DEV]** Configurar almacenamiento de imágenes optimizadas (por ejemplo Cloudinary o `public/archivos` con marcas de agua y atribución si corresponde).
+- [ ] **[DEV]** Configurar almacenamiento de imágenes optimizadas (por ejemplo Cloudinary o `public/archivos`) si se obtienen derechos; incluir atribución y marcas de agua si corresponde.
 - [x] **[EDIT]** Crear fichas técnicas (`autor, fecha, archivo, licencia`) con `_templates/imagen.md` para cada imagen aprobada antes de su publicación.
 - [ ] **[EDIT]** Incorporar imágenes propias o con permiso expreso, con atribución visible.
 
