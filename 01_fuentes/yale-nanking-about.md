@@ -9,7 +9,7 @@ url: "https://adhoc.yalepages.org/Collections/Nanking/about.html"
 archivo: "Yale Divinity Library"
 signatura: ""
 derechos: "restringido"
-status: "por-verificar"
+status: "verificada"
 ---
 
 # About the Nanking Massacre Project – Yale Divinity Library
@@ -18,7 +18,7 @@ status: "por-verificar"
 Descripción, alcance y limitaciones del archivo.
 
 ## Límites
-Es la declaración del propio archivo sobre qué cubre y qué no; leerla antes de citar el fondo.
+Es la declaración del propio archivo sobre qué cubre y qué no. Advierte que los recursos no ofrecen una comprensión integral de lo ocurrido en Nankín y que son una lente complementaria a otras investigaciones.
 
 ## Uso en el proyecto
 Contexto metodológico para el eje C (Nankín, 1937-1938).
@@ -27,7 +27,7 @@ Contexto metodológico para el eje C (Nankín, 1937-1938).
 Restringido: mismo fondo Yale; no republicar sin permiso.
 
 ## Verificación
-2026-12-11 · El directorio del archivo está activo; la ruta `about.html` no se confirmó de forma aislada. Pendiente: abrir la URL y marcarla.
+2026-12-11 · Página activa. Declara el alcance y las limitaciones del fondo; fue preparada por Karl Muth con textos de Martha Lund Smalley.
 
 ## Citada en
 <!-- Enlaces a 03_articulos/<slug>/ cuando se use. -->

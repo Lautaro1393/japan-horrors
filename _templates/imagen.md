@@ -22,5 +22,8 @@ Descripción · fecha · archivo · licencia.
 ## Uso permitido
 Qué permite la licencia y qué no.
 
+## Verificación
+AAAA-MM-DD · Qué se confirmó y qué queda pendiente.
+
 ## Citada en
 <!-- Enlaces a 03_articulos/<slug>/ cuando se use. -->

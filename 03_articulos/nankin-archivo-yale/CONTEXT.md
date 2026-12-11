@@ -1,0 +1,28 @@
+---
+title: "Nankín, 1937-1938: qué documenta el archivo de Yale"
+description: "Dossier sobre el fondo digital de Yale: testigos occidentales, documentos y límites."
+  # status: borrador | revisado | traducido | publicado
+status: "revisado"
+  # eje: historia-cultural | colonialismo | nankin | unidad-731 | mujeres-de-consuelo | historia-y-educacion | japon-contemporaneo
+eje: "nankin"
+slug: "nankin-archivo-yale"
+  # idiomas: es | en | zh | ko | ja
+idiomas: ["es"]
+check: "pass"
+---
+
+# Nankín, 1937-1938: qué documenta el archivo de Yale
+
+## Archivos
+- Canónico: `articulo.es.mdx`
+- Traducciones: —
+
+## Fuentes
+- [The Nanking Massacre Project – Yale Divinity Library](../../01_fuentes/yale-nanking-project.md)
+- [About the Nanking Massacre Project – Yale Divinity Library](../../01_fuentes/yale-nanking-about.md)
+- [Finding Aid – Nanking Massacre Project](../../01_fuentes/yale-nanking-finding-aid.md)
+- [Photographs & Film Clips – Yale Divinity Library](../../01_fuentes/yale-nanking-photographs.md)
+- [Terms of Use – Yale Divinity Library](../../01_fuentes/yale-nanking-terms.md)
+
+## Estado
+Revisado; falta revisión humana, traducciones y permisos de imagen antes de publicar.

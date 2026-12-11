@@ -15,10 +15,10 @@ status: "verificada"
 # Finding Aid – Nanking Massacre Project
 
 ## Alcance
-Índice y procedencia archivística de documentos digitalizados.
+Índice de los documentos digitalizados NMP0001–NMP0097, organizado por record group (RG 8, 10, 11 y 20), con fechas, autores y descripción de cada pieza.
 
 ## Límites
-Describe el fondo; no reemplaza la lectura del documento citado.
+Describe el fondo; no reemplaza la lectura del documento citado. Los PDF son escaneos sin capa de texto.
 
 ## Uso en el proyecto
 Localizar signaturas y procedencia antes de citar un documento del eje C.
@@ -27,7 +27,7 @@ Localizar signaturas y procedencia antes de citar un documento del eje C.
 Restringido: mismo fondo Yale; no republicar sin permiso.
 
 ## Verificación
-2026-12-11 · URL confirmada en índices públicos; autor y período identificados.
+2026-12-11 · URL confirmada; el índice enlaza los PDF escaneados de NMP0001–NMP0097.
 
 ## Citada en
 <!-- Enlaces a 03_articulos/<slug>/ cuando se use. -->

@@ -4,12 +4,12 @@ description: "Guía bibliotecaria a fuentes históricas sobre el dominio colonia
 tema: "colonialismo"
 tipo: "guia-bibliotecaria"
 autor: "University of Wisconsin–Madison Libraries"
-fecha: "s.f."
+fecha: "2026-11-19"
 url: "https://researchguides.library.wisc.edu/korea/historicalsources"
 archivo: "University of Wisconsin–Madison Libraries"
 signatura: ""
-derechos: "revisar"
-status: "por-verificar"
+derechos: "restringido"
+status: "verificada"
 ---
 
 # Research Guides: Korean Studies – Historical Sources, University of Wisconsin–Madison
@@ -24,10 +24,10 @@ Es una guía de orientación, no una fuente primaria.
 Punto de partida para el eje B (colonialismo japonés en Corea).
 
 ## Derechos
-Revisar los términos de la guía y de cada recurso enlazado.
+© Board of Regents of the University of Wisconsin System; enlazar, no reproducir.
 
 ## Verificación
-2026-12-11 · La ruta `/korea/historicalsources` no se confirmó en la búsqueda; abrir manualmente y corregir el slug si cambió.
+2026-12-11 · Página activa; última actualización 2026-11-19. Guía de fuentes históricas de Korean Studies.
 
 ## Citada en
 <!-- Enlaces a 03_articulos/<slug>/ cuando se use. -->

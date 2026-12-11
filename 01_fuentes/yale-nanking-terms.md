@@ -4,12 +4,12 @@ description: "Condiciones de uso del archivo: no republicar sin consultar."
 tema: "nankin"
 tipo: "archivo-digital"
 autor: "Yale Divinity Library"
-fecha: "s.f."
+fecha: "2008"
 url: "https://adhoc.yalepages.org/Collections/Nanking/Terms.html"
 archivo: "Yale Divinity Library"
 signatura: ""
 derechos: "restringido"
-status: "por-verificar"
+status: "verificada"
 ---
 
 # Terms of Use – Yale Divinity Library
@@ -27,7 +27,7 @@ Regla de derechos para cualquier material del fondo, en especial las fotografía
 `restringido`: no republicar sin consultar a la biblioteca.
 
 ## Verificación
-2026-12-11 · El directorio está activo; la ruta `Terms.html` no se confirmó de forma aislada. Pendiente: abrir la URL y marcarla.
+2026-12-11 · Página activa. © 2008 Yale Divinity Library; no reproducir sin permiso expreso. Contacto: `divinity.library@yale.edu`.
 
 ## Citada en
 <!-- Enlaces a 03_articulos/<slug>/ cuando se use. -->

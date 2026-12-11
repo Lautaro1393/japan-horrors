@@ -15,6 +15,7 @@ Do NOT load: artículos completos. La imagen se registra una vez y se cita por i
 3. Guardá el archivo en `archivos/<slug>.<ext>` solo si la licencia lo permite; si no, la ficha enlaza al original.
 4. Escribí el pie de foto obligatorio.
 5. Marcá `derechos: verificado` solo con la licencia confirmada.
+6. Registrá en `## Verificación` la fecha y qué confirmaste.
 
 ## Outputs
 - `<slug>.md` — ficha.

@@ -9,7 +9,7 @@ url: "https://adhoc.yalepages.org/Collections/Nanking/Photographs.html"
 archivo: "Yale Divinity Library"
 signatura: ""
 derechos: "restringido"
-status: "por-verificar"
+status: "verificada"
 ---
 
 # Photographs & Film Clips – Yale Divinity Library
@@ -27,7 +27,7 @@ Referencia visual para el eje C; solo se enlaza hasta verificar derechos.
 Restringido: no reproducir sin permiso del archivo; ver [`yale-nanking-terms.md`](yale-nanking-terms.md).
 
 ## Verificación
-2026-12-11 · El directorio está activo; la ruta `Photographs.html` no se confirmó de forma aislada. Pendiente: abrir la URL y marcarla.
+2026-12-11 · Página activa. Publica los IDs `YDS-RG008-265-...` y el film de John G. Magee (`RG 242`), con pies de foto fechados.
 
 ## Citada en
 <!-- Enlaces a 03_articulos/<slug>/ cuando se use. -->
