@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getArticles, getSources } from "@/lib/content";
-import { isLocale, locales } from "@/lib/i18n";
+import { isLocale } from "@/lib/i18n";
 import { renderMdx } from "@/lib/mdx";
 import { getCriteriaSource } from "@/lib/project";
 
@@ -18,12 +18,11 @@ export async function generateMetadata({
     title: "Metodología editorial",
     description:
       "Criterios editoriales, derechos de reproducción y trazabilidad de fuentes del proyecto.",
+    robots: lang !== "es" ? { index: false, follow: true } : undefined,
     alternates: {
       canonical: `/${lang}/metodologia`,
       languages: {
-        ...Object.fromEntries(
-          locales.map((locale) => [locale, `/${locale}/metodologia`]),
-        ),
+        es: "/es/metodologia",
         "x-default": "/es/metodologia",
       },
     },
@@ -46,11 +45,11 @@ export default async function MethodologyPage({
   return (
     <>
       <header className="wrap page-head">
-        <div className="breadcrumb">
+        <nav className="breadcrumb" aria-label="Ruta de navegación">
           <Link href={`/${lang}`}>Inicio</Link>
-          <span>/</span>
+          <span aria-hidden="true">/</span>
           Metodología
-        </div>
+        </nav>
         <div className="kicker">
           <span className="line" />
           Metodología

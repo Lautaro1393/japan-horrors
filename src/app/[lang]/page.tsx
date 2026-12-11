@@ -9,9 +9,10 @@ import {
   getSources,
   getSourcesByCategory,
 } from "@/lib/content";
-import { isLocale, locales, type Locale } from "@/lib/i18n";
+import { isLocale, type Locale } from "@/lib/i18n";
 import { getDictionary } from "@/lib/i18n-dictionary";
 import { getProject } from "@/lib/project";
+import { siteUrl } from "@/lib/site";
 
 export async function generateMetadata({
   params,
@@ -21,14 +22,16 @@ export async function generateMetadata({
   const { lang } = await params;
   if (!isLocale(lang)) return {};
   const { titles } = getProject();
+  const isFallback = lang !== "es";
   return {
     title: { absolute: titles[lang] },
     description:
       "Proyecto independiente de investigación histórica, documentación y memoria pública. Un archivo abierto en cinco idiomas.",
+    robots: isFallback ? { index: false, follow: true } : undefined,
     alternates: {
       canonical: `/${lang}`,
       languages: {
-        ...Object.fromEntries(locales.map((locale) => [locale, `/${locale}`])),
+        es: "/es",
         "x-default": "/es",
       },
     },
@@ -49,8 +52,22 @@ export default async function HomePage({
   const sources = getSources();
   const featured = articles[0];
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: project.titles.es,
+    url: siteUrl,
+    inLanguage: "es",
+    description:
+      "Proyecto independiente de investigación histórica, documentación y memoria pública.",
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <section className="home-hero">
         <div className="wrap">
           <div className="kicker">
@@ -58,7 +75,12 @@ export default async function HomePage({
             Proyecto independiente de memoria pública
             <span className="stamp">5 idiomas</span>
           </div>
-          <h1 className="home-title">{project.titles[lang]}</h1>
+          <h1
+            className="home-title"
+            lang={lang !== "es" ? lang : undefined}
+          >
+            {project.titles[lang]}
+          </h1>
           <p className="home-deck">
             Un archivo abierto en cinco idiomas dedicado a investigar, reunir
             documentos y difundir testimonios históricos.
@@ -82,14 +104,14 @@ export default async function HomePage({
       <section id="manifiesto" className="home-manifesto">
         <div className="wrap manifesto-grid">
           <div className="manifesto-label">
-            <div className="mono">{dict.common.manifiesto}</div>
+            <h2 className="mono">{dict.common.manifiesto}</h2>
           </div>
           <div
             className="manifesto-copy"
             lang={lang !== "es" ? "es" : undefined}
           >
-            {project.manifesto.map((paragraph) => (
-              <p key={paragraph.slice(0, 48)}>{paragraph}</p>
+            {project.manifesto.map((paragraph, index) => (
+              <p key={`${index}-${paragraph.slice(0, 32)}`}>{paragraph}</p>
             ))}
           </div>
         </div>
@@ -106,7 +128,7 @@ export default async function HomePage({
             </p>
           </div>
           <div className="axis-grid">
-            {categories.map((category, index) => {
+            {categories.map((category) => {
               const articleCount = getArticlesByCategory(category.slug).length;
               const sourceCount = getSourcesByCategory(category.slug).length;
               const empty = articleCount === 0 && sourceCount === 0;
@@ -116,12 +138,10 @@ export default async function HomePage({
                   className={`axis-card${empty ? " is-empty" : ""}`}
                   href={`/${lang}/${category.slug}`}
                 >
-                  <span className="axis-card__num">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
                   <h3>{category.label}</h3>
                   <p>{category.short}</p>
                   <div className="axis-card__meta">
+                    {category.period ? <span>{category.period}</span> : null}
                     {empty ? (
                       <span>{dict.common.inPreparation}</span>
                     ) : (
@@ -147,8 +167,8 @@ export default async function HomePage({
       {featured ? (
         <section className="home-feature">
           <div className="wrap">
-            <div className="section-head">
-              <div className="mono">{dict.common.featured}</div>
+            <div className="home-feature__head">
+              <h2 className="mono">{dict.common.featured}</h2>
             </div>
             <ArticleCard article={featured} lang={lang} dict={dict} />
           </div>

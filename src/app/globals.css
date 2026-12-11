@@ -28,6 +28,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 90px;
 }
 
 body {
@@ -73,6 +74,32 @@ a:hover {
   font-size: 10px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--seal);
+  outline-offset: 3px;
+}
+
+.btn-primary:focus-visible {
+  outline-color: var(--paper);
+  box-shadow: 0 0 0 5px var(--seal);
+}
+
+.site-footer :focus-visible {
+  outline-color: var(--parchment);
 }
 
 .skip {
@@ -170,6 +197,18 @@ a:hover {
 
 .site-nav a:hover {
   color: var(--ink);
+}
+
+.site-nav a,
+.langs a,
+.toc nav a,
+.source-list a,
+.bib-card__foot a,
+.doc-card__body a,
+.footer-meta a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
 }
 
 .langs {
@@ -466,14 +505,6 @@ a:hover {
   background: var(--surface);
 }
 
-.axis-card__num {
-  font-family: var(--mono-stack);
-  font-size: 9px;
-  color: var(--seal);
-  letter-spacing: 0.16em;
-  margin-bottom: 20px;
-}
-
 .axis-card h3 {
   font-family: var(--serif-stack);
   font-size: 1.42rem;
@@ -502,6 +533,14 @@ a:hover {
 
 .home-feature {
   padding: 0 0 64px;
+}
+
+.home-feature__head {
+  margin-bottom: 34px;
+}
+
+.home-feature__head .mono {
+  color: var(--seal);
 }
 
 .article-card {
@@ -1060,6 +1099,17 @@ a:hover {
 .prose [data-footnotes] a {
   overflow-wrap: anywhere;
   word-break: break-word;
+}
+
+.prose [data-footnote-backref] {
+  margin-left: 6px;
+  color: var(--seal);
+  text-decoration: none;
+  font-size: 0.9em;
+}
+
+.prose [data-footnote-backref] ~ [data-footnote-backref] {
+  display: none;
 }
 
 .prose sup a {

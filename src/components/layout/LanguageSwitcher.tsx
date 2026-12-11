@@ -19,6 +19,7 @@ export function LanguageSwitcher({ current }: { current: string }) {
             {index > 0 ? <i aria-hidden="true">·</i> : null}
             <Link
               href={href}
+              lang={lang}
               className={lang === current ? "on" : undefined}
               aria-current={lang === current ? "page" : undefined}
             >

@@ -14,6 +14,10 @@
 - Latinas: `next/font` (Noto Serif, Noto Sans, JetBrains Mono).
 - CJK: stack del sistema (`Noto Serif CJK`, `Songti SC`, `Yu Mincho`); no se descargan familias CJK completas.
 
+## Variables
+
+- `NEXT_PUBLIC_SITE_URL`: URL pública del sitio. Se usa en canonical, hreflang, sitemap, robots y JSON-LD. En Vercel se define en Production y Preview.
+
 ## Aceptación técnica
 
 - Contraste AAA en textos largos.

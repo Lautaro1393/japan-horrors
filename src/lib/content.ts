@@ -3,6 +3,7 @@ import path from "node:path";
 import matter from "gray-matter";
 import GithubSlugger from "github-slugger";
 import { cache } from "react";
+import type { ZodType } from "zod";
 import { categorySlugs, type CategorySlug } from "./categories";
 import { locales, type Locale } from "./i18n";
 import {
@@ -22,6 +23,24 @@ const SOURCES_DIR = path.join(ROOT, "01_fuentes");
 const IMAGES_DIR = path.join(ROOT, "02_imagenes");
 
 const PUBLISHED_STATUSES = new Set(["revisado", "traducido", "publicado"]);
+
+function parseWithContext<T>(
+  schema: ZodType<T>,
+  data: unknown,
+  source: string,
+): T {
+  const result = schema.safeParse(data);
+  if (!result.success) {
+    const issues = result.error.issues
+      .map(
+        (issue) =>
+          `${issue.path.join(".") || "(raíz)"}: ${issue.message}`,
+      )
+      .join("; ");
+    throw new Error(`${source}: ${issues}`);
+  }
+  return result.data;
+}
 
 export interface Heading {
   id: string;
@@ -75,7 +94,7 @@ function readArticleVersion(slug: string, lang: Locale): ArticleVersion | null {
   if (!fs.existsSync(file)) return null;
 
   const parsed = matter(fs.readFileSync(file, "utf8"));
-  const frontmatter = articleSchema.parse(parsed.data);
+  const frontmatter = parseWithContext(articleSchema, parsed.data, file);
   const body = stripTitle(parsed.content);
 
   const slugger = new GithubSlugger();
@@ -98,7 +117,11 @@ function loadArticle(slug: string): Article | null {
   const recordFile = path.join(dir, "CONTEXT.md");
   if (!fs.existsSync(recordFile)) return null;
 
-  const record = recordSchema.parse(matter(fs.readFileSync(recordFile, "utf8")).data);
+  const record = parseWithContext(
+    recordSchema,
+    matter(fs.readFileSync(recordFile, "utf8")).data,
+    recordFile,
+  );
   if (!PUBLISHED_STATUSES.has(record.status)) return null;
   if (record.slug !== slug) {
     throw new Error(`El registro ${slug} declara slug "${record.slug}".`);
@@ -205,7 +228,11 @@ export const getSources = cache((): Source[] => {
       );
       return {
         slug: file.replace(/\.md$/, ""),
-        ...sourceSchema.parse(parsed.data),
+        ...parseWithContext(
+          sourceSchema,
+          parsed.data,
+          path.join(SOURCES_DIR, file),
+        ),
       };
     })
     .sort((a, b) => {
@@ -218,7 +245,7 @@ export function getSourcesByCategory(category: CategorySlug): Source[] {
   return getSources().filter((source) => source.tema === category);
 }
 
-export function getImagesForArticle(slug: string): ImageRecord[] {
+export const getImagesForArticle = cache((slug: string): ImageRecord[] => {
   if (!fs.existsSync(IMAGES_DIR)) return [];
 
   return fs
@@ -237,11 +264,15 @@ export function getImagesForArticle(slug: string): ImageRecord[] {
         String(parsed.data.description ?? "");
       return {
         slug: file.replace(/\.md$/, ""),
-        ...imageSchema.parse(parsed.data),
+        ...parseWithContext(
+          imageSchema,
+          parsed.data,
+          path.join(IMAGES_DIR, file),
+        ),
         caption,
         body: parsed.content,
       };
     })
     .filter((image) => image.body.includes(`03_articulos/${slug}/`))
     .map(({ body: _body, ...image }) => image);
-}
+});

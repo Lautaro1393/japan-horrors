@@ -9,9 +9,13 @@ export function Footer({ lang }: { lang: Locale }) {
     <footer className="site-footer">
       <div className="wrap footer-inner">
         <div className="footer-brand">
-          <div className="footer-seal">史</div>
+          <div className="footer-seal" aria-hidden="true">
+            史
+          </div>
           <p>
-            <strong>{titles[lang]}</strong>
+            <strong lang={lang !== "es" ? lang : undefined}>
+              {titles[lang]}
+            </strong>
             <br />
             Proyecto independiente de investigación histórica y memoria pública.
             <br />

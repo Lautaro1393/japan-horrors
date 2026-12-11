@@ -41,9 +41,9 @@ _shared/                 criterios y diseño
 
 ## Comportamiento
 
-- **Fallback de idioma:** si un artículo no está traducido al idioma activo, se muestra la versión `es` con un aviso superior, `lang="es"` en el contenido y canonical a la versión española.
+- **Fallback de idioma:** si un artículo no está traducido al idioma activo, se muestra la versión `es` con un aviso superior, `lang="es"` en el contenido, canonical propio y `robots: noindex, follow`. El `hreflang` solo declara los idiomas con contenido revisado.
 - **Biblioteca:** buscador y filtro por tema y por tipo de fuente (`archivo-digital`, `articulo-academico`, `guia-bibliotecaria`), alimentado en build desde las fichas de `01_fuentes/`.
-- **SEO:** `generateMetadata` por artículo, canonical y `hreflang` para los cinco idiomas.
+- **SEO:** `generateMetadata` por artículo, canonical, `hreflang`, `sitemap.xml`, `robots.txt` y JSON-LD (`Article`, `BreadcrumbList`, `WebSite`).
 - **Estado de traducción:** badge visible en el índice y en el artículo, desde `translationStatus`.
 
 ## Datos

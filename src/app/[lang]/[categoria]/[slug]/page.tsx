@@ -9,11 +9,12 @@ import {
   getArticleView,
   getImagesForArticle,
 } from "@/lib/content";
-import { isLocale, localeNames, locales } from "@/lib/i18n";
+import { isLocale, localeNames } from "@/lib/i18n";
 import { getDictionary } from "@/lib/i18n-dictionary";
 import { TRANSLATION_STATUS_LABELS } from "@/lib/labels";
 import { renderMdx } from "@/lib/mdx";
 import { getProject } from "@/lib/project";
+import { absoluteUrl, siteUrl } from "@/lib/site";
 
 const STATUS_LABELS: Record<string, string> = {
   borrador: "Borrador",
@@ -38,27 +39,30 @@ export async function generateMetadata({
   if (!view) return {};
 
   const { article, version, isFallback } = view;
-  const canonicalLang = isFallback ? "es" : lang;
+  const path = `/${lang}/${article.category}/${article.slug}`;
+  const languages = {
+    ...Object.fromEntries(
+      article.availableLocales.map((locale) => [
+        locale,
+        `/${locale}/${article.category}/${article.slug}`,
+      ]),
+    ),
+    "x-default": `/es/${article.category}/${article.slug}`,
+  };
 
   return {
     title: version.frontmatter.title,
     description: version.frontmatter.summary,
+    robots: isFallback ? { index: false, follow: true } : undefined,
     alternates: {
-      canonical: `/${canonicalLang}/${article.category}/${article.slug}`,
-      languages: {
-        ...Object.fromEntries(
-          locales.map((locale) => [
-            locale,
-            `/${locale}/${article.category}/${article.slug}`,
-          ]),
-        ),
-        "x-default": `/es/${article.category}/${article.slug}`,
-      },
+      canonical: path,
+      languages,
     },
     openGraph: {
       title: version.frontmatter.title,
       description: version.frontmatter.summary,
       type: "article",
+      url: absoluteUrl(path),
       publishedTime: version.frontmatter.datePublished,
       modifiedTime: version.frontmatter.lastUpdated,
       locale: lang,
@@ -92,17 +96,73 @@ export default async function ArticlePage({
     article.availableLocales.length > 1
       ? article.availableLocales.map((locale) => localeNames[locale]).join(", ")
       : dict.common.pending;
+  const canonicalPath = `/${lang}/${article.category}/${article.slug}`;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        headline: version.frontmatter.title,
+        description: version.frontmatter.summary,
+        datePublished: version.frontmatter.datePublished,
+        dateModified: version.frontmatter.lastUpdated,
+        inLanguage: version.lang,
+        url: absoluteUrl(canonicalPath),
+        mainEntityOfPage: absoluteUrl(canonicalPath),
+        author: {
+          "@type": "Organization",
+          name: project.titles.es,
+          url: siteUrl,
+        },
+        publisher: {
+          "@type": "Organization",
+          name: project.titles.es,
+          url: siteUrl,
+        },
+        citation: version.frontmatter.archivalSources.map(
+          (source) => source.url,
+        ),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Inicio",
+            item: absoluteUrl(`/${lang}`),
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: category.label,
+            item: absoluteUrl(`/${lang}/${category.slug}`),
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: "Dossier",
+            item: absoluteUrl(canonicalPath),
+          },
+        ],
+      },
+    ],
+  };
 
   return (
     <article className="article-page" lang={version.lang}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <header className="wrap article-head">
-        <div className="breadcrumb">
+        <nav className="breadcrumb" aria-label="Ruta de navegación">
           <Link href={`/${lang}`}>Inicio</Link>
-          <span>/</span>
+          <span aria-hidden="true">/</span>
           <Link href={`/${lang}/${category.slug}`}>{category.label}</Link>
-          <span>/</span>
+          <span aria-hidden="true">/</span>
           Dossier
-        </div>
+        </nav>
         <div className="kicker">
           <span className="line" />
           Dossier documental

@@ -10,9 +10,10 @@
 
 ## Estado actual (2026-12-11)
 
-- App Next.js en la raíz: build estático de 58 páginas.
+- App Next.js en la raíz: build estático de 60 páginas.
 - Artículo publicado en local: «Nankín, 1937-1938: qué documenta el archivo de Yale».
 - 8 fuentes verificadas y 2 fichas de imagen (solo enlace, derechos restringidos).
+- SEO técnico: canonical, hreflang, sitemap, robots y JSON-LD.
 - Traducciones revisadas, imágenes propias y despliegue en Vercel: pendientes.
 
 ## Fase 1: cimientos técnicos y sistema de diseño `[P0]`

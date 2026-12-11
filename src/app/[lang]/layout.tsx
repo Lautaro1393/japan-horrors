@@ -9,6 +9,7 @@ import { ReadingProgress } from "@/components/layout/ReadingProgress";
 import { TranslationBanner } from "@/components/layout/TranslationBanner";
 import { isLocale, locales, type Locale } from "@/lib/i18n";
 import { getProject } from "@/lib/project";
+import { siteUrl } from "@/lib/site";
 
 const sans = Noto_Sans({
   subsets: ["latin"],
@@ -52,21 +53,13 @@ export async function generateMetadata({
   const { titles } = getProject();
 
   return {
-    metadataBase: new URL(
-      process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
-    ),
+    metadataBase: new URL(siteUrl),
     title: {
       default: titles[lang],
       template: `%s — ${titles[lang]}`,
     },
     description:
       "Proyecto independiente de investigación histórica, documentación y memoria pública. Un archivo abierto en cinco idiomas.",
-    alternates: {
-      languages: {
-        ...Object.fromEntries(locales.map((locale) => [locale, `/${locale}`])),
-        "x-default": "/es",
-      },
-    },
   };
 }
 
@@ -82,7 +75,7 @@ export default async function LocaleLayout({
 
   return (
     <html
-      lang={lang}
+      lang="es"
       className={`${sans.variable} ${serif.variable} ${mono.variable}`}
     >
       <body>

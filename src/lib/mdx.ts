@@ -24,6 +24,40 @@ function rewriteWorkspaceLinks() {
   };
 }
 
+function localizeFootnotes() {
+  return (tree: any) => {
+    visit(
+      tree,
+      "element",
+      (node: any, index: number | undefined, parent: any) => {
+        if (
+          node.tagName === "h2" &&
+          node.properties?.id === "footnote-label"
+        ) {
+          if (parent) {
+            parent.properties = parent.properties ?? {};
+            parent.properties["aria-label"] = "Notas al pie";
+          }
+          if (parent && typeof index === "number") {
+            parent.children.splice(index, 1);
+          }
+          return;
+        }
+
+        const isBackref =
+          node.tagName === "a" &&
+          (node.properties?.dataFootnoteBackref !== undefined ||
+            String(node.properties?.className ?? "").includes(
+              "data-footnote-backref",
+            ));
+        if (isBackref) {
+          node.properties["aria-label"] = "Volver al texto";
+        }
+      },
+    );
+  };
+}
+
 export async function renderMdx(source: string): Promise<ReactNode> {
   const { content } = await compileMDX({
     source,
@@ -31,7 +65,7 @@ export async function renderMdx(source: string): Promise<ReactNode> {
     options: {
       mdxOptions: {
         remarkPlugins: [remarkGfm],
-        rehypePlugins: [rehypeSlug, rewriteWorkspaceLinks],
+        rehypePlugins: [rehypeSlug, rewriteWorkspaceLinks, localizeFootnotes],
       },
     },
   });

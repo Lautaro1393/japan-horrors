@@ -5,7 +5,7 @@ import { ArticleCard } from "@/components/article/ArticleCard";
 import { SourceCard } from "@/components/library/SourceCard";
 import { categories, getCategory } from "@/lib/categories";
 import { getArticlesByCategory, getSourcesByCategory } from "@/lib/content";
-import { isLocale, locales } from "@/lib/i18n";
+import { isLocale } from "@/lib/i18n";
 import { getDictionary } from "@/lib/i18n-dictionary";
 
 export function generateStaticParams() {
@@ -25,12 +25,11 @@ export async function generateMetadata({
   return {
     title: category.label,
     description: category.intro,
+    robots: lang !== "es" ? { index: false, follow: true } : undefined,
     alternates: {
       canonical: `/${lang}/${category.slug}`,
       languages: {
-        ...Object.fromEntries(
-          locales.map((locale) => [locale, `/${locale}/${category.slug}`]),
-        ),
+        es: `/es/${category.slug}`,
         "x-default": `/es/${category.slug}`,
       },
     },
@@ -48,7 +47,6 @@ export default async function CategoryPage({
   const category = getCategory(categoria);
   if (!category) notFound();
 
-  const index = categories.findIndex((item) => item.slug === category.slug);
   const dict = getDictionary(lang);
   const articles = getArticlesByCategory(category.slug);
   const sources = getSourcesByCategory(category.slug);
@@ -56,14 +54,14 @@ export default async function CategoryPage({
   return (
     <>
       <header className="wrap category-head">
-        <div className="breadcrumb">
+        <nav className="breadcrumb" aria-label="Ruta de navegación">
           <Link href={`/${lang}`}>Inicio</Link>
-          <span>/</span>
+          <span aria-hidden="true">/</span>
           {category.label}
-        </div>
+        </nav>
         <div className="kicker">
           <span className="line" />
-          Eje {String(index + 1).padStart(2, "0")}
+          Eje temático
           {category.period ? (
             <span className="stamp">{category.period}</span>
           ) : null}

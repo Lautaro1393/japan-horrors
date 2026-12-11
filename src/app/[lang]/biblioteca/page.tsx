@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SourceList } from "@/components/library/SourceList";
 import { getSources } from "@/lib/content";
-import { isLocale, locales } from "@/lib/i18n";
+import { isLocale } from "@/lib/i18n";
 import { getDictionary } from "@/lib/i18n-dictionary";
 
 export async function generateMetadata({
@@ -18,12 +18,11 @@ export async function generateMetadata({
     title: "Biblioteca",
     description:
       "Fuentes verificadas del proyecto: archivos digitales, artículos académicos y guías bibliotecarias, con autor, fecha y derechos.",
+    robots: lang !== "es" ? { index: false, follow: true } : undefined,
     alternates: {
       canonical: `/${lang}/biblioteca`,
       languages: {
-        ...Object.fromEntries(
-          locales.map((locale) => [locale, `/${locale}/biblioteca`]),
-        ),
+        es: "/es/biblioteca",
         "x-default": "/es/biblioteca",
       },
     },
@@ -44,11 +43,11 @@ export default async function LibraryPage({
   return (
     <>
       <header className="wrap page-head">
-        <div className="breadcrumb">
+        <nav className="breadcrumb" aria-label="Ruta de navegación">
           <Link href={`/${lang}`}>Inicio</Link>
-          <span>/</span>
+          <span aria-hidden="true">/</span>
           Biblioteca
-        </div>
+        </nav>
         <div className="kicker">
           <span className="line" />
           Biblioteca
@@ -62,6 +61,7 @@ export default async function LibraryPage({
       </header>
 
       <section className="wrap page-section">
+        <h2 className="visually-hidden">Fuentes verificadas</h2>
         <SourceList sources={sources} dict={dict} />
       </section>
 
