@@ -22,10 +22,13 @@ export async function generateMetadata({
   const category = getCategory(categoria);
   if (!category) return {};
 
+  const robots =
+    lang !== "es" ? { index: false, follow: true } : undefined;
+
   return {
     title: category.label,
     description: category.intro,
-    robots: lang !== "es" ? { index: false, follow: true } : undefined,
+    ...(robots ? { robots } : {}),
     alternates: {
       canonical: `/${lang}/${category.slug}`,
       languages: {

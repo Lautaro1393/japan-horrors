@@ -14,11 +14,14 @@ export async function generateMetadata({
   const { lang } = await params;
   if (!isLocale(lang)) return {};
 
+  const robots =
+    lang !== "es" ? { index: false, follow: true } : undefined;
+
   return {
     title: "Metodología editorial",
     description:
       "Criterios editoriales, derechos de reproducción y trazabilidad de fuentes del proyecto.",
-    robots: lang !== "es" ? { index: false, follow: true } : undefined,
+    ...(robots ? { robots } : {}),
     alternates: {
       canonical: `/${lang}/metodologia`,
       languages: {

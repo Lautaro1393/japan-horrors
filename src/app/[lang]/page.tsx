@@ -23,11 +23,14 @@ export async function generateMetadata({
   if (!isLocale(lang)) return {};
   const { titles } = getProject();
   const isFallback = lang !== "es";
+  const robots = isFallback
+    ? { index: false, follow: true }
+    : undefined;
   return {
     title: { absolute: titles[lang] },
     description:
       "Proyecto independiente de investigación histórica, documentación y memoria pública. Un archivo abierto en cinco idiomas.",
-    robots: isFallback ? { index: false, follow: true } : undefined,
+    ...(robots ? { robots } : {}),
     alternates: {
       canonical: `/${lang}`,
       languages: {

@@ -51,6 +51,7 @@ export async function generateMetadata({
   if (!isLocale(lang)) return {};
 
   const { titles } = getProject();
+  const isPreview = process.env.VERCEL_ENV === "preview";
 
   return {
     metadataBase: new URL(siteUrl),
@@ -60,6 +61,9 @@ export async function generateMetadata({
     },
     description:
       "Proyecto independiente de investigación histórica, documentación y memoria pública. Un archivo abierto en cinco idiomas.",
+    robots: isPreview
+      ? { index: false, follow: false }
+      : undefined,
   };
 }
 

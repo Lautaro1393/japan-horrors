@@ -7,7 +7,7 @@
 - **Estilos:** Tailwind CSS 4 con configuración CSS-first en `globals.css` (no hay `tailwind.config.ts`).
 - **Contenido:** MDX local (`next-mdx-remote` + `gray-matter` + `remark-gfm` para notas al pie y tablas).
 - **i18n:** subrutas `/es`, `/en`, `/zh`, `/ko`, `/ja`; diccionarios JSON para la interfaz y una carpeta de contenido por idioma.
-- **Despliegue:** Vercel, CI/CD desde GitHub. La app vive en la raíz del repo; Vercel usa el repo como root y lee `03_articulos/` en build.
+- **Despliegue:** Vercel, CI/CD desde GitHub. La app vive en la raíz del repo; Vercel usa el repo como root y lee `03_articulos/` en build. Producción publica solo `publicado`; los previews incluyen `revisado` y `traducido` y se marcan `noindex`.
 
 ## Fuentes
 

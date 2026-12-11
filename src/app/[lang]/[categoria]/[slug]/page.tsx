@@ -23,6 +23,8 @@ const STATUS_LABELS: Record<string, string> = {
   publicado: "Publicado",
 };
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return getArticleParams();
 }
@@ -49,11 +51,14 @@ export async function generateMetadata({
     ),
     "x-default": `/es/${article.category}/${article.slug}`,
   };
+  const robots = isFallback
+    ? { index: false, follow: true }
+    : undefined;
 
   return {
     title: version.frontmatter.title,
     description: version.frontmatter.summary,
-    robots: isFallback ? { index: false, follow: true } : undefined,
+    ...(robots ? { robots } : {}),
     alternates: {
       canonical: path,
       languages,

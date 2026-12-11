@@ -26,3 +26,7 @@ check: "pass"
 
 ## Estado
 Revisado; falta revisión humana, traducciones y permisos de imagen antes de publicar.
+
+## Publicación
+- `npm run dev` y los previews de Vercel muestran `revisado`.
+- Producción solo muestra `publicado`.

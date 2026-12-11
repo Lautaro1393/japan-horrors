@@ -22,7 +22,12 @@ const ARTICLES_DIR = path.join(ROOT, "03_articulos");
 const SOURCES_DIR = path.join(ROOT, "01_fuentes");
 const IMAGES_DIR = path.join(ROOT, "02_imagenes");
 
-const PUBLISHED_STATUSES = new Set(["revisado", "traducido", "publicado"]);
+// En producción solo se publica lo que pasó la revisión humana.
+// Los previews y el desarrollo muestran también los artículos en revisión.
+const PUBLISHED_STATUSES =
+  process.env.VERCEL_ENV === "production"
+    ? new Set(["publicado"])
+    : new Set(["revisado", "traducido", "publicado"]);
 
 function parseWithContext<T>(
   schema: ZodType<T>,

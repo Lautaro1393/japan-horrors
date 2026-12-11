@@ -19,3 +19,14 @@ npm run build
 La app vive en la raíz y lee el contenido editorial desde `03_articulos/`, `01_fuentes/` y `00_proyecto/` en build. No hay copia de contenido en `content/`.
 
 Para producción, definí `NEXT_PUBLIC_SITE_URL` (canonical, hreflang, sitemap y JSON-LD).
+
+## Deploy
+
+Vercel, raíz del repo, framework Next.js, build `npm run build`.
+
+- `main` = producción: publica solo artículos con `status: publicado`.
+- Ramas y pull requests = previews: incluyen `revisado` y `traducido`, y responden `noindex, nofollow`.
+- `NEXT_PUBLIC_SITE_URL` es necesario para dominio propio; el dominio `*.vercel.app` se resuelve con `VERCEL_PROJECT_PRODUCTION_URL`.
+- `.vercelignore` excluye `_archive/`, `_tools/`, `.agents/`, `skills-lock.json` y la imagen de referencia.
+
+Flujo de revisión: crear una rama `preview/<slug>`, abrir el preview de Vercel, revisar el dossier y, si aprueba, cambiar `status: publicado` en `03_articulos/<slug>/CONTEXT.md` antes de mergear a `main`.

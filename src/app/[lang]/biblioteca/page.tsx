@@ -14,11 +14,14 @@ export async function generateMetadata({
   const { lang } = await params;
   if (!isLocale(lang)) return {};
 
+  const robots =
+    lang !== "es" ? { index: false, follow: true } : undefined;
+
   return {
     title: "Biblioteca",
     description:
       "Fuentes verificadas del proyecto: archivos digitales, artículos académicos y guías bibliotecarias, con autor, fecha y derechos.",
-    robots: lang !== "es" ? { index: false, follow: true } : undefined,
+    ...(robots ? { robots } : {}),
     alternates: {
       canonical: `/${lang}/biblioteca`,
       languages: {
