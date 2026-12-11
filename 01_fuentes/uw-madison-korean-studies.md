@@ -4,7 +4,7 @@ description: "Guía bibliotecaria a fuentes históricas sobre el dominio colonia
 tema: "colonialismo"
 tipo: "guia-bibliotecaria"
 autor: "University of Wisconsin–Madison Libraries"
-fecha: ""
+fecha: "s.f."
 url: "https://researchguides.library.wisc.edu/korea/historicalsources"
 archivo: "University of Wisconsin–Madison Libraries"
 signatura: ""
@@ -25,6 +25,9 @@ Punto de partida para el eje B (colonialismo japonés en Corea).
 
 ## Derechos
 Revisar los términos de la guía y de cada recurso enlazado.
+
+## Verificación
+2026-12-11 · La ruta `/korea/historicalsources` no se confirmó en la búsqueda; abrir manualmente y corregir el slug si cambió.
 
 ## Citada en
 <!-- Enlaces a 03_articulos/<slug>/ cuando se use. -->

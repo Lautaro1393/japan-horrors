@@ -4,12 +4,12 @@ description: "Índice y procedencia archivística de documentos digitalizados."
 tema: "nankin"
 tipo: "archivo-digital"
 autor: "Yale Divinity Library"
-fecha: ""
+fecha: "1937-1938"
 url: "https://adhoc.yalepages.org/Collections/Nanking/findingaid.html"
 archivo: "Yale Divinity Library"
 signatura: ""
-derechos: "revisar"
-status: "por-verificar"
+derechos: "restringido"
+status: "verificada"
 ---
 
 # Finding Aid – Nanking Massacre Project
@@ -24,7 +24,10 @@ Describe el fondo; no reemplaza la lectura del documento citado.
 Localizar signaturas y procedencia antes de citar un documento del eje C.
 
 ## Derechos
-Los del fondo; ver [`yale-nanking-terms.md`](yale-nanking-terms.md).
+Restringido: mismo fondo Yale; no republicar sin permiso.
+
+## Verificación
+2026-12-11 · URL confirmada en índices públicos; autor y período identificados.
 
 ## Citada en
 <!-- Enlaces a 03_articulos/<slug>/ cuando se use. -->

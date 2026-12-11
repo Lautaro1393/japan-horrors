@@ -4,12 +4,12 @@ description: "Archivo digital con documentos y fotografías de testigos occident
 tema: "nankin"
 tipo: "archivo-digital"
 autor: "Yale Divinity Library"
-fecha: ""
+fecha: "1937-1938"
 url: "https://adhoc.yalepages.org/Collections/Nanking/index.html"
 archivo: "Yale Divinity Library"
 signatura: ""
-derechos: "revisar"
-status: "por-verificar"
+derechos: "restringido"
+status: "verificada"
 ---
 
 # The Nanking Massacre Project – Yale Divinity Library
@@ -24,7 +24,10 @@ Es una fuente primaria complementaria; el alcance y las limitaciones declaradas 
 Punto de entrada al fondo para el eje C (Nankín, 1937-1938).
 
 ## Derechos
-Revisar [`yale-nanking-terms.md`](yale-nanking-terms.md) antes de reproducir cualquier material.
+Restringido: los materiales del fondo no se republican sin consultar a la biblioteca; ver [`yale-nanking-terms.md`](yale-nanking-terms.md).
+
+## Verificación
+2026-12-11 · URL principal activa; autor y período identificados. Derechos declarados en Terms of Use.
 
 ## Citada en
 <!-- Enlaces a 03_articulos/<slug>/ cuando se use. -->

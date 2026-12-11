@@ -6,6 +6,7 @@ tema: ""
   # tipo: archivo-digital | articulo-academico | guia-bibliotecaria | documento | otro
 tipo: ""
 autor: ""
+# fecha: publicación, actualización o período cubierto; "s.f." si no consta
 fecha: ""
 url: ""
 archivo: ""
@@ -29,6 +30,9 @@ Qué eje o artículo la usa y para qué.
 
 ## Derechos
 Licencia o condiciones de reproducción.
+
+## Verificación
+AAAA-MM-DD · Qué se confirmó y qué queda pendiente.
 
 ## Citada en
 <!-- Enlaces a 03_articulos/<slug>/ cuando se use. -->
