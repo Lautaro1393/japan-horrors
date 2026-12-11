@@ -15,7 +15,7 @@ check: "pass"
 
 ## Archivos
 - Canónico: `articulo.es.mdx`
-- Traducciones: —
+- Traducciones: `articulo.en.mdx` (en revisión; no publicable hasta `translationStatus: verified`)
 
 ## Fuentes
 - [The Nanking Massacre Project – Yale Divinity Library](../../01_fuentes/yale-nanking-project.md)
@@ -25,7 +25,7 @@ check: "pass"
 - [Terms of Use – Yale Divinity Library](../../01_fuentes/yale-nanking-terms.md)
 
 ## Estado
-Publicado. Revisión humana aprobada el 2026-12-11; traducciones y permisos de imagen pendientes.
+Publicado en español. Revisión humana aprobada el 2026-12-11. Borrador en inglés en revisión; no se publica hasta que un hablante competente lo marque `verified` y lo agregue a `idiomas`. Permisos de imagen pendientes.
 
 ## Publicación
 - `npm run dev` y los previews de Vercel muestran `revisado`; los previews están protegidos.

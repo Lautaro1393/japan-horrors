@@ -43,8 +43,9 @@ _shared/                 criterios y diseño
 
 - **Fallback de idioma:** si un artículo no está traducido al idioma activo, se muestra la versión `es` con un aviso superior, `lang="es"` en el contenido, canonical propio y `robots: noindex, follow`. El `hreflang` solo declara los idiomas con contenido revisado.
 - **Compuerta de publicación:** producción solo lee artículos `publicado`; preview y desarrollo leen también `revisado` y `traducido`. Los previews de Vercel están protegidos y se marcan `noindex`; producción es pública.
+- **Compuerta por idioma:** una versión `articulo.<lang>.mdx` solo se sirve en producción si su `translationStatus` es `original` o `verified`. Los estados `in_review` y `machine_draft` se validan en el build, pero quedan visibles únicamente en desarrollo y previews protegidos. `availableLocales`, `hreflang` y el sitemap solo cuentan las versiones publicables.
 - **Biblioteca:** buscador y filtro por tema y por tipo de fuente (`archivo-digital`, `articulo-academico`, `guia-bibliotecaria`), alimentado en build desde las fichas de `01_fuentes/`.
-- **SEO:** `generateMetadata` por artículo, canonical, `hreflang`, `sitemap.xml`, `robots.txt` y JSON-LD (`Article`, `BreadcrumbList`, `WebSite`).
+- **SEO:** `generateMetadata` por artículo, canonical, `hreflang`, `sitemap.xml`, `robots.txt` y JSON-LD (`Article`, `BreadcrumbList`, `WebSite`). La tarjeta social es `public/og.png` (1200×630), declarada como `openGraph.images` y `twitter:summary_large_image`.
 - **Estado de traducción:** badge visible en el índice y en el artículo, desde `translationStatus`.
 
 ## Datos

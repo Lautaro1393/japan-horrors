@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SensitiveBanner } from "@/components/article/SensitiveBanner";
 import { TableOfContents } from "@/components/article/TableOfContents";
+import { TranslationBanner } from "@/components/layout/TranslationBanner";
 import { EditorialBadge } from "@/components/ui/EditorialBadge";
 import { getCategory } from "@/lib/categories";
 import {
@@ -15,7 +16,7 @@ import { getDictionary } from "@/lib/i18n-dictionary";
 import { TRANSLATION_STATUS_LABELS } from "@/lib/labels";
 import { renderMdx } from "@/lib/mdx";
 import { getProject } from "@/lib/project";
-import { absoluteUrl, siteUrl } from "@/lib/site";
+import { absoluteUrl, siteUrl, socialImage } from "@/lib/site";
 
 const STATUS_LABELS: Record<string, string> = {
   borrador: "Borrador",
@@ -72,6 +73,13 @@ export async function generateMetadata({
       publishedTime: version.frontmatter.datePublished,
       modifiedTime: version.frontmatter.lastUpdated,
       locale: lang,
+      images: [socialImage],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: version.frontmatter.title,
+      description: version.frontmatter.summary,
+      images: [socialImage.url],
     },
   };
 }
@@ -87,7 +95,7 @@ export default async function ArticlePage({
   const view = getArticleView(lang, categoria, slug);
   if (!view) notFound();
 
-  const { article, version } = view;
+  const { article, version, isFallback } = view;
   const category = getCategory(article.category);
   if (!category) notFound();
 
@@ -161,6 +169,12 @@ export default async function ArticlePage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
+      {isFallback ? (
+        <TranslationBanner
+          lang={lang}
+          href={`/es/${article.category}/${article.slug}`}
+        />
+      ) : null}
       <header className="wrap article-head">
         <nav className="breadcrumb" aria-label="Ruta de navegación">
           <Link href={`/${lang}`}>Inicio</Link>

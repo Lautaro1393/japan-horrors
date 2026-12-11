@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { TranslationBanner } from "@/components/layout/TranslationBanner";
 import { SourceList } from "@/components/library/SourceList";
 import { getSources } from "@/lib/content";
-import { isLocale } from "@/lib/i18n";
+import { isLocale, type Locale } from "@/lib/i18n";
 import { getDictionary } from "@/lib/i18n-dictionary";
+import { socialImage } from "@/lib/site";
 
 export async function generateMetadata({
   params,
@@ -16,11 +18,12 @@ export async function generateMetadata({
 
   const robots =
     lang !== "es" ? { index: false, follow: true } : undefined;
+  const description =
+    "Fuentes verificadas del proyecto: archivos digitales, artículos académicos y guías bibliotecarias, con autor, fecha y derechos.";
 
   return {
     title: "Biblioteca",
-    description:
-      "Fuentes verificadas del proyecto: archivos digitales, artículos académicos y guías bibliotecarias, con autor, fecha y derechos.",
+    description,
     ...(robots ? { robots } : {}),
     alternates: {
       canonical: `/${lang}/biblioteca`,
@@ -28,6 +31,20 @@ export async function generateMetadata({
         es: "/es/biblioteca",
         "x-default": "/es/biblioteca",
       },
+    },
+    openGraph: {
+      type: "website",
+      title: "Biblioteca",
+      description,
+      url: `/${lang}/biblioteca`,
+      locale: lang,
+      images: [socialImage],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: "Biblioteca",
+      description,
+      images: [socialImage.url],
     },
   };
 }
@@ -45,6 +62,7 @@ export default async function LibraryPage({
 
   return (
     <>
+      <TranslationBanner lang={lang as Locale} href="/es/biblioteca" />
       <header className="wrap page-head">
         <nav className="breadcrumb" aria-label="Ruta de navegación">
           <Link href={`/${lang}`}>Inicio</Link>

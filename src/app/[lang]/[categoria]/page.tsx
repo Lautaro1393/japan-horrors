@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArticleCard } from "@/components/article/ArticleCard";
+import { TranslationBanner } from "@/components/layout/TranslationBanner";
 import { SourceCard } from "@/components/library/SourceCard";
 import { EditorialBadge } from "@/components/ui/EditorialBadge";
 import { categories, getCategory } from "@/lib/categories";
 import { getArticlesByCategory, getSourcesByCategory } from "@/lib/content";
-import { isLocale } from "@/lib/i18n";
+import { isLocale, type Locale } from "@/lib/i18n";
 import { getDictionary } from "@/lib/i18n-dictionary";
+import { socialImage } from "@/lib/site";
 
 export function generateStaticParams() {
   return categories.map((category) => ({ categoria: category.slug }));
@@ -37,6 +39,20 @@ export async function generateMetadata({
         "x-default": `/es/${category.slug}`,
       },
     },
+    openGraph: {
+      type: "website",
+      title: category.label,
+      description: category.intro,
+      url: `/${lang}/${category.slug}`,
+      locale: lang,
+      images: [socialImage],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: category.label,
+      description: category.intro,
+      images: [socialImage.url],
+    },
   };
 }
 
@@ -57,6 +73,10 @@ export default async function CategoryPage({
 
   return (
     <>
+      <TranslationBanner
+        lang={lang as Locale}
+        href={`/es/${category.slug}`}
+      />
       <header className="wrap category-head">
         <nav className="breadcrumb" aria-label="Ruta de navegación">
           <Link href={`/${lang}`}>Inicio</Link>

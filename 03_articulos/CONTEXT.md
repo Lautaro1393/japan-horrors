@@ -16,7 +16,7 @@ Do NOT load: el resto de los artículos ni el sitio.
 2. Copiá `_templates/articulo.mdx` a `articulo.es.mdx`.
 3. Escribí con las fichas de `01_fuentes/`; cada afirmación factual lleva nota al pie.
 4. Revisión editorial: aplicá la checklist de abajo y escribí `check.md` con `pass` o `fail: <motivo>`. Si falla, se corrige en el lugar y se repite.
-5. Traducción: copiá `articulo.es.mdx` a `articulo.<lang>.mdx`, traducí y actualizá `translationStatus`. Una persona competente revisa y marca `verified` con `translationReviewer`.
+5. Traducción: copiá `articulo.es.mdx` a `articulo.<lang>.mdx`, traducí y actualizá `translationStatus`. Una persona competente revisa y marca `verified` con `translationReviewer`. Hasta entonces, la compuerta por idioma mantiene la versión fuera de producción (`in_review` y `machine_draft` solo se ven en preview y desarrollo).
 6. Actualizá la ficha del registro (`status`, `idiomas`) y regenerá el índice: `python -I _tools/index.py 03_articulos`.
 
 ## Outputs
